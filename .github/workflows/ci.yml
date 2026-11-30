@@ -44,3 +44,18 @@ jobs:
         with:
           name: coverage
           path: coverage.xml
+
+  sandbox-image:
+    name: sandbox container smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build sandbox image
+        run: docker build -t prprobe-sandbox -f docker/sandbox.Dockerfile .
+      - name: Run analysers on a fixture with network disabled
+        run: |
+          set -euo pipefail
+          bash scripts/sandbox_smoke.sh

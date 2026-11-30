@@ -1,0 +1,11 @@
+# Place on the DEFAULT branch. Read from the PR's base commit, so a PR cannot weaken its own review.
+# Action inputs (provider, model, budgets, thresholds, tools) take precedence over this file.
+allow_style: false
+exclude_globs:
+  - "*.lock"
+  - "**/migrations/*.py"   # example: generated migrations
+  - "**/vendor/**"
+  - "docs/**"
+budgets:
+  tokens_per_chunk: 24000
+  tool_output_chars: 12000

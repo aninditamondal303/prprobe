@@ -1,0 +1,28 @@
+# Dogfooding, stage 1 of 2 (UNTRUSTED zone).
+# Runs on every PR, including forks. It has NO secrets and a read-only token, and runs the PR's
+# code only inside a network-less, read-only, unprivileged container.
+name: PRobe sandbox
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prprobe-sandbox-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: prprobe-action
+      - uses: ./prprobe-action
+        with:
+          mode: sandbox

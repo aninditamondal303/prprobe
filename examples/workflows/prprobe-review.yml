@@ -1,0 +1,33 @@
+# Stage 2 of 2 (TRUSTED zone).
+# `workflow_run` always uses this file from the default branch, so a PR cannot change it.
+# This job holds the LLM key and may comment, but it never executes PR code: the PR head is
+# checked out only as data for read-only tools, and the sandbox report is validated as untrusted.
+name: PRobe review
+
+on:
+  workflow_run:
+    workflows: ["PRobe sandbox"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: prprobe-review-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: aninditamondal303/prprobe@v1 # pin to a commit SHA in production
+        with:
+          mode: review
+          provider: gemini
+          model: gemini-3.5-flash-lite
+          gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
+          groq-api-key: ${{ secrets.GROQ_API_KEY }}

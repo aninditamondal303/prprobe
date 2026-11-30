@@ -1,0 +1,39 @@
+# Dogfooding, stage 2 of 2 (TRUSTED zone).
+# `workflow_run` always uses this file from the default branch, so a PR cannot change it.
+# This job holds the LLM key and may comment, but it never executes PR code: the PR head is
+# checked out only as data for read-only tools, and the sandbox report is validated as untrusted.
+name: PRobe review
+
+on:
+  workflow_run:
+    workflows: ["PRobe sandbox"]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: prprobe-review-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The action itself comes from the default branch (trusted), never from the PR.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          path: prprobe-action
+      - uses: ./prprobe-action
+        with:
+          mode: review
+          provider: gemini
+          model: gemini-3.5-flash-lite
+          gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
+          groq-api-key: ${{ secrets.GROQ_API_KEY }}
