@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prprobe"
+version = "0.1.0"
+description = "An evidence-first, tool-using AI pull request reviewer that stays silent when it has nothing useful to say."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Anindita Mondal" }]
+# Runtime dependencies are pinned exactly for reproducible reviews and benchmark runs.
+dependencies = [
+  "pydantic==2.13.5",
+  "httpx==0.29.0",
+  "unidiff==1.0.1",
+  "PyYAML==6.0.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.1.1",
+  "pytest-cov==7.1.0",
+  "respx==0.23.1",
+  "ruff==0.16.9",
+  "mypy==2.3.1",
+  "types-PyYAML==6.0.12.20250915",
+]
+# Analysis tools executed inside the sandbox job only.
+sandbox = [
+  "ruff==0.16.9",
+  "bandit==1.9.4",
+]
+
+[project.scripts]
+prprobe = "prprobe.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+prprobe = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+  "live: calls a real LLM provider; requires API keys (skipped otherwise)",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["tests/fixtures", "benchmark/workdir"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PL"]
+ignore = ["PLR0913", "PLR0917", "PLC0415", "PLR2004", "PLR0911", "PLR0912", "PLR0915", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/prprobe/diff/risk.py" = ["E501"]
+"benchmark/mine.py" = ["E501", "S603", "S607"]
+"tests/**" = ["S101", "S105", "S106", "S108", "PLR2004", "PLC0415"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["prprobe"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["unidiff.*"]
+ignore_missing_imports = true
