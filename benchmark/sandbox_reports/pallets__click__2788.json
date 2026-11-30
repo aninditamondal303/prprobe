@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "head_sha": "1787497713fa389435ed732c9b26274c3cdc458d",
+  "base_sha": "380008389b32ca2b7de7c73f670a9eee1562004e",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "1 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "src/click/core.py",
+          "line": 92,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 12.263034999932643,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 311.5794589998586,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

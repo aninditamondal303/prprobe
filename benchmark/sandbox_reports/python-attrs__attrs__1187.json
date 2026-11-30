@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "head_sha": "c2824ac30f315bfbc7398960c6831d68ecc9edb4",
+  "base_sha": "46a03dcef6d2698aa5934a1ee00d9523564dcd8c",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "17 issue(s) in 3 changed file(s)",
+      "items": [
+        {
+          "path": "src/attr/_make.py",
+          "line": 948,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "src/attr/_make.py",
+          "line": 2603,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "src/attr/_make.py",
+          "line": 2826,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1428,
+          "code": "B017",
+          "message": "Do not assert blind exception: `Exception`",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1490,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1492,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1537,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1554,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1558,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1779,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1968,
+          "code": "B015",
+          "message": "Pointless comparison. Did you mean to assign a value? Otherwise, prepend `assert` or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1971,
+          "code": "B015",
+          "message": "Pointless comparison. Did you mean to assign a value? Otherwise, prepend `assert` or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1974,
+          "code": "B015",
+          "message": "Pointless comparison. Did you mean to assign a value? Otherwise, prepend `assert` or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 1977,
+          "code": "B015",
+          "message": "Pointless comparison. Did you mean to assign a value? Otherwise, prepend `assert` or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 2236,
+          "code": "B015",
+          "message": "Pointless comparison. Did you mean to assign a value? Otherwise, prepend `assert` or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 2246,
+          "code": "B015",
+          "message": "Pointless comparison. Did you mean to assign a value? Otherwise, prepend `assert` or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_make.py",
+          "line": 2330,
+          "code": "PLE0309",
+          "message": "`__hash__` does not return an integer",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 11.729238000043551,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "findings",
+      "summary": "1 medium+ issue(s)",
+      "items": [
+        {
+          "path": "./src/attr/_make.py",
+          "line": 305,
+          "code": "B307",
+          "message": "Use of possibly insecure function - consider using safer ast.literal_eval.",
+          "severity": "medium"
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 287.84166500008723,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

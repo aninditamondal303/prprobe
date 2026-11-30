@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "head_sha": "1a71441ed0240f0aea17b3807a1c26bef756e0c1",
+  "base_sha": "e160a17c0897f359552ede70e827cc3fefaf1b22",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "6 issue(s) in 5 changed file(s)",
+      "items": [
+        {
+          "path": "starlette/middleware/base.py",
+          "line": 180,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "starlette/middleware/base.py",
+          "line": 181,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "starlette/middleware/wsgi.py",
+          "line": 12,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "starlette/testclient.py",
+          "line": 25,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "starlette/testclient.py",
+          "line": 434,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_websockets.py",
+          "line": 291,
+          "code": "B011",
+          "message": "Do not `assert False` (`python -O` removes these calls), raise `AssertionError()`",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 9.945297000058417,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 291.40304499992453,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "findings",
+      "summary": "2 dependency change(s)",
+      "items": [
+        {
+          "path": "requirements.txt",
+          "line": null,
+          "code": "dep-added",
+          "message": "anyio @git+https://github.com/agronholm/anyio.git added",
+          "severity": ""
+        },
+        {
+          "path": "requirements.txt",
+          "line": null,
+          "code": "dep-changed",
+          "message": "trio: ==0.21.0 -> ==0.22.1",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

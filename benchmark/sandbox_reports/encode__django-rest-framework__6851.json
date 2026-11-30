@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "head_sha": "0ebfbfdf81b71a5ba3600e6edbd666c5b732fb23",
+  "base_sha": "335054a5d36b352a58286b303b608b6bf48152f8",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "1 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "rest_framework/schemas/openapi.py",
+          "line": 435,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 9.61265099999764,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 191.70212299991363,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

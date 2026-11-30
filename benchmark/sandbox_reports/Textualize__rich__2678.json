@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "head_sha": "6925187ef5c7dd33cee8009c8e356e5e6df872b8",
+  "base_sha": "5baaf5088e8e7cf255fc87ec98c4416be6b0b5b7",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "6 issue(s) in 3 changed file(s)",
+      "items": [
+        {
+          "path": "rich/console.py",
+          "line": 520,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "rich/console.py",
+          "line": 523,
+          "code": "F821",
+          "message": "Undefined name `get_ipython`",
+          "severity": ""
+        },
+        {
+          "path": "rich/console.py",
+          "line": 658,
+          "code": "B008",
+          "message": "Do not perform function call `ReprHighlighter` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "rich/console.py",
+          "line": 1321,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rich/console.py",
+          "line": 2480,
+          "code": "F541",
+          "message": "f-string without any placeholders",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_getfileno.py",
+          "line": 22,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 12.650674000042272,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 266.55492899999444,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

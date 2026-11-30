@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "head_sha": "0a2a2dc49814c8b2c980e02c0def3b5d63cea954",
+  "base_sha": "c1462c2f738d310f9335ad60f4e341905a83014d",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "13 issue(s) in 5 changed file(s)",
+      "items": [
+        {
+          "path": "test/test_response.py",
+          "line": 334,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "test/with_dummyserver/test_socketlevel.py",
+          "line": 9,
+          "code": "F401",
+          "message": "`urllib3.exceptions.ConnectTimeoutError` imported but unused",
+          "severity": ""
+        },
+        {
+          "path": "test/with_dummyserver/test_socketlevel.py",
+          "line": 802,
+          "code": "B007",
+          "message": "Loop control variable `i` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "urllib3/connectionpool.py",
+          "line": 236,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "urllib3/connectionpool.py",
+          "line": 240,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "urllib3/connectionpool.py",
+          "line": 617,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "urllib3/connectionpool.py",
+          "line": 624,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "urllib3/connectionpool.py",
+          "line": 836,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "urllib3/response.py",
+          "line": 265,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "urllib3/response.py",
+          "line": 303,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "urllib3/response.py",
+          "line": 312,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "urllib3/response.py",
+          "line": 316,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "urllib3/response.py",
+          "line": 530,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 12.536484000065684,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 199.3554910000057,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

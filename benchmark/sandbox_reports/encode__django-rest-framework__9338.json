@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "head_sha": "eb361d289deb4bc99ad2ebab9c5f50a92de40339",
+  "base_sha": "400b4c54419c5c88542ddd0b97219ad4fa8ee29a",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "5 issue(s) in 1 changed file(s)",
+      "items": [
+        {
+          "path": "rest_framework/filters.py",
+          "line": 56,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/filters.py",
+          "line": 198,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/filters.py",
+          "line": 258,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/filters.py",
+          "line": 295,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/filters.py",
+          "line": 360,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 8.490278999943257,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 170.70083399994473,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

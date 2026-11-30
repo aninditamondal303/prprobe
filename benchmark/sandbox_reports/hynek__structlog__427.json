@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "head_sha": "930ff0ff61e8e010c98c531ccbacf159572d788b",
+  "base_sha": "cf8d6f05a5c683125896985c10fbf11a139085e1",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "1 issue(s) in 3 changed file(s)",
+      "items": [
+        {
+          "path": "tests/test_stdlib.py",
+          "line": 679,
+          "code": "B008",
+          "message": "Do not perform function call `ConsoleRenderer` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 10.218957999995837,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 178.444767999963,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "head_sha": "90e57396202876cceeeae12d0d4c1ad931b46a82",
+  "base_sha": "cd0f8dde69b31f0c098cd2ccd17114d2add1dd7d",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "5 issue(s) in 1 changed file(s)",
+      "items": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "line": 857,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/fields.py",
+          "line": 869,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/fields.py",
+          "line": 1147,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `1` and `True` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/fields.py",
+          "line": 1166,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `0` and `0.0` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/fields.py",
+          "line": 1167,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `0.0` and `False` has the same value",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 10.412994000034814,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 249.87270700012232,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

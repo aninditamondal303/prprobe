@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "head_sha": "8a3f3278bef7ee31ed89be366bc2f845de5cb951",
+  "base_sha": "f1b0428dee11e3eb4f1230d353cb3db4b97ed54c",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "23 issue(s) in 4 changed file(s)",
+      "items": [
+        {
+          "path": "marshmallow/fields.py",
+          "line": 221,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 456,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 466,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 813,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `1` and `True` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 820,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `0` and `0.0` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 821,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `0.0` and `False` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 973,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 978,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 983,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 985,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 1211,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "marshmallow/fields.py",
+          "line": 1237,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_decorators.py",
+          "line": 157,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_decorators.py",
+          "line": 169,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_decorators.py",
+          "line": 567,
+          "code": "B007",
+          "message": "Loop control variable `val` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_deserialization.py",
+          "line": 30,
+          "code": "B015",
+          "message": "Pointless comparison at end of function scope. Did you mean to return the expression result?",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_deserialization.py",
+          "line": 47,
+          "code": "B015",
+          "message": "Pointless comparison at end of function scope. Did you mean to return the expression result?",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_deserialization.py",
+          "line": 358,
+          "code": "F523",
+          "message": "`.format` call has unused arguments at position(s): 0",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_deserialization.py",
+          "line": 380,
+          "code": "F523",
+          "message": "`.format` call has unused arguments at position(s): 0",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_deserialization.py",
+          "line": 756,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_schema.py",
+          "line": 2234,
+          "code": "F632",
+          "message": "Use `==` to compare constant literals",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_schema.py",
+          "line": 2403,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_schema.py",
+          "line": 2525,
+          "code": "B015",
+          "message": "Pointless comparison. Did you mean to assign a value? Otherwise, prepend `assert` or remove it.",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 13.834391000045798,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 213.50733000008404,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

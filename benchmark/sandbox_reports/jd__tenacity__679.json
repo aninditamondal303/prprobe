@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "head_sha": "e6ef84a1cebc01963106b1aecd598393054e0277",
+  "base_sha": "69b3fee7bd8ba900782da918b339f05b52272419",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "6 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "tenacity/__init__.py",
+          "line": 247,
+          "code": "B008",
+          "message": "Do not perform function call `wait_none` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/__init__.py",
+          "line": 248,
+          "code": "B008",
+          "message": "Do not perform function call `retry_if_exception_type` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/__init__.py",
+          "line": 735,
+          "code": "B008",
+          "message": "Do not perform function call `wait_none` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/__init__.py",
+          "line": 736,
+          "code": "B008",
+          "message": "Do not perform function call `retry_if_exception_type` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/asyncio/__init__.py",
+          "line": 81,
+          "code": "B008",
+          "message": "Do not perform function call `tenacity.wait.wait_none` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/asyncio/__init__.py",
+          "line": 82,
+          "code": "B008",
+          "message": "Do not perform function call `tenacity.retry_if_exception_type` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 11.999493000075745,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 259.64074200010145,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "clean",
+      "summary": "0 dependency change(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

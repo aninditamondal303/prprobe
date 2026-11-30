@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "head_sha": "2e5031b473bcf10b99b9d7ff8a7e72499c412c07",
+  "base_sha": "470d7e46e464898563f59257b5ee69f51debedf7",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "5 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "arrow/__init__.py",
+          "line": 3,
+          "code": "F401",
+          "message": "`.arrow.Arrow` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+          "severity": ""
+        },
+        {
+          "path": "arrow/__init__.py",
+          "line": 4,
+          "code": "F401",
+          "message": "`.factory.ArrowFactory` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+          "severity": ""
+        },
+        {
+          "path": "arrow/__init__.py",
+          "line": 5,
+          "code": "F401",
+          "message": "`.api.get` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+          "severity": ""
+        },
+        {
+          "path": "arrow/__init__.py",
+          "line": 5,
+          "code": "F401",
+          "message": "`.api.now` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+          "severity": ""
+        },
+        {
+          "path": "arrow/__init__.py",
+          "line": 5,
+          "code": "F401",
+          "message": "`.api.utcnow` imported but unused; consider removing, adding to `__all__`, or using a redundant alias",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 9.527248000040345,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 200.3234189999148,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

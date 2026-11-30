@@ -1,0 +1,804 @@
+{
+  "version": 1,
+  "head_sha": "88900a0844f1b0cd996235ae0f99105563ae6473",
+  "base_sha": "59b2ad542580eb93243c4403ded4c2b4dc8518c2",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "105 issue(s) in 1 changed file(s)",
+      "items": [
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 57,
+          "code": "F405",
+          "message": "`Field` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 162,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 169,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 215,
+          "code": "F405",
+          "message": "`Field` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 225,
+          "code": "F405",
+          "message": "`OrderedDict` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 232,
+          "code": "F405",
+          "message": "`six` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 259,
+          "code": "F405",
+          "message": "`copy` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 270,
+          "code": "F405",
+          "message": "`OrderedDict` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 273,
+          "code": "F405",
+          "message": "`empty` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 277,
+          "code": "F405",
+          "message": "`OrderedDict` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 286,
+          "code": "F405",
+          "message": "`html` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 287,
+          "code": "F405",
+          "message": "`html` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 288,
+          "code": "F405",
+          "message": "`empty` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 290,
+          "code": "F405",
+          "message": "`empty` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 296,
+          "code": "F405",
+          "message": "`empty` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 298,
+          "code": "F405",
+          "message": "`SkipField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 312,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 313,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 321,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 325,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 325,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 330,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 330,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 331,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 334,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 334,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 335,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 337,
+          "code": "F405",
+          "message": "`DjangoValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 342,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 342,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 343,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 352,
+          "code": "F405",
+          "message": "`OrderedDict` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 353,
+          "code": "F405",
+          "message": "`OrderedDict` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 356,
+          "code": "F405",
+          "message": "`empty` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 366,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 368,
+          "code": "F405",
+          "message": "`DjangoValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 370,
+          "code": "F405",
+          "message": "`SkipField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 373,
+          "code": "F405",
+          "message": "`set_value` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 376,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 384,
+          "code": "F405",
+          "message": "`OrderedDict` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 400,
+          "code": "F405",
+          "message": "`representation` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 444,
+          "code": "F405",
+          "message": "`copy` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 446,
+          "code": "F405",
+          "message": "`inspect` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 461,
+          "code": "F405",
+          "message": "`html` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 462,
+          "code": "F405",
+          "message": "`html` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 463,
+          "code": "F405",
+          "message": "`empty` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 469,
+          "code": "F405",
+          "message": "`html` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 470,
+          "code": "F405",
+          "message": "`html` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 476,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 477,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 486,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 493,
+          "code": "F405",
+          "message": "`ValidationError` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 543,
+          "code": "F405",
+          "message": "`representation` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 589,
+          "code": "F405",
+          "message": "`validated_attrs` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 608,
+          "code": "F405",
+          "message": "`validated_attrs` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 639,
+          "code": "F405",
+          "message": "`IntegerField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 640,
+          "code": "F405",
+          "message": "`IntegerField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 641,
+          "code": "F405",
+          "message": "`BooleanField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 642,
+          "code": "F405",
+          "message": "`CharField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 643,
+          "code": "F405",
+          "message": "`CharField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 644,
+          "code": "F405",
+          "message": "`DateField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 645,
+          "code": "F405",
+          "message": "`DateTimeField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 646,
+          "code": "F405",
+          "message": "`DecimalField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 647,
+          "code": "F405",
+          "message": "`EmailField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 648,
+          "code": "F405",
+          "message": "`ModelField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 649,
+          "code": "F405",
+          "message": "`FileField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 650,
+          "code": "F405",
+          "message": "`FloatField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 651,
+          "code": "F405",
+          "message": "`ImageField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 652,
+          "code": "F405",
+          "message": "`IntegerField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 653,
+          "code": "F405",
+          "message": "`NullBooleanField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 654,
+          "code": "F405",
+          "message": "`IntegerField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 655,
+          "code": "F405",
+          "message": "`IntegerField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 656,
+          "code": "F405",
+          "message": "`SlugField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 657,
+          "code": "F405",
+          "message": "`IntegerField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 658,
+          "code": "F405",
+          "message": "`CharField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 659,
+          "code": "F405",
+          "message": "`TimeField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 660,
+          "code": "F405",
+          "message": "`URLField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 662,
+          "code": "F405",
+          "message": "`PrimaryKeyRelatedField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 715,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 788,
+          "code": "F405",
+          "message": "`copy` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 790,
+          "code": "F405",
+          "message": "`OrderedDict` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 791,
+          "code": "B009",
+          "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 836,
+          "code": "B007",
+          "message": "Loop control variable `field_name` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 866,
+          "code": "F405",
+          "message": "`CreateOnlyDefault` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 866,
+          "code": "F405",
+          "message": "`timezone` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 868,
+          "code": "F405",
+          "message": "`timezone` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 872,
+          "code": "F405",
+          "message": "`empty` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 878,
+          "code": "F405",
+          "message": "`empty` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 884,
+          "code": "F405",
+          "message": "`empty` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 888,
+          "code": "F405",
+          "message": "`HiddenField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 905,
+          "code": "F405",
+          "message": "`ChoiceField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 906,
+          "code": "F405",
+          "message": "`ModelField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 911,
+          "code": "F405",
+          "message": "`CharField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 925,
+          "code": "F405",
+          "message": "`HyperlinkedRelatedField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 930,
+          "code": "F405",
+          "message": "`ReadOnlyField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 933,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 935,
+          "code": "F405",
+          "message": "`HyperlinkedIdentityField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 939,
+          "code": "F405",
+          "message": "`ImproperlyConfigured` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 949,
+          "code": "F405",
+          "message": "`ImproperlyConfigured` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1008,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1010,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1020,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1022,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1051,
+          "code": "F405",
+          "message": "`HyperlinkedRelatedField` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1055,
+          "code": "F405",
+          "message": "`api_settings` may be undefined, or defined from star imports",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 10.104967999950532,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 254.54568899999686,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

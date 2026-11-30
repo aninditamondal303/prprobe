@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "head_sha": "aa21814a89853c17c139054a5c51f0bb1ea68a0a",
+  "base_sha": "7213d421f5bf0a4b9b8815e69a141550b4fc3f09",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "27 issue(s) in 7 changed file(s)",
+      "items": [
+        {
+          "path": "fastapi/routing.py",
+          "line": 221,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 434,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 453,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 461,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 660,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 884,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 902,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 911,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 965,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 983,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 1161,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 1410,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 1643,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 1787,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 2020,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 2169,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 2402,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 2551,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 2784,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 2928,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 3161,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 3305,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 3538,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 3687,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 3920,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 4069,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 4302,
+          "code": "B008",
+          "message": "Do not perform function call `Default` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 13.054661000069245,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 456.3797910000176,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

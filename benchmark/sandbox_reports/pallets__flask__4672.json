@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "head_sha": "60b845ebabeb77e401186f4b83de21d3f9c6a9d7",
+  "base_sha": "1626aff602e3316642e69927333041370095c321",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "12 issue(s) in 4 changed file(s)",
+      "items": [
+        {
+          "path": "src/flask/app.py",
+          "line": 1438,
+          "code": "PLE0704",
+          "message": "Bare `raise` statement is not inside an exception handler",
+          "severity": ""
+        },
+        {
+          "path": "src/flask/app.py",
+          "line": 1477,
+          "code": "PLE0704",
+          "message": "Bare `raise` statement is not inside an exception handler",
+          "severity": ""
+        },
+        {
+          "path": "src/flask/app.py",
+          "line": 2047,
+          "code": "PLE0704",
+          "message": "Bare `raise` statement is not inside an exception handler",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_basic.py",
+          "line": 819,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_basic.py",
+          "line": 886,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_basic.py",
+          "line": 912,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_basic.py",
+          "line": 1082,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_basic.py",
+          "line": 1087,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_basic.py",
+          "line": 1490,
+          "code": "B017",
+          "message": "Do not assert blind exception: `Exception`",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_basic.py",
+          "line": 1494,
+          "code": "B017",
+          "message": "Do not assert blind exception: `Exception`",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_basic.py",
+          "line": 1557,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_basic.py",
+          "line": 1561,
+          "code": "B017",
+          "message": "Do not assert blind exception: `Exception`",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 12.174468000011984,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 247.2315239999716,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

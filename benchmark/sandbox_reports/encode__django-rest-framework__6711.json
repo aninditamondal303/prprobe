@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "head_sha": "afb678433b7dc068213e6e8a359ad1f6fff05b0d",
+  "base_sha": "19ca86d8d69d37d0e953837fbba1c1934d31dc75",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "9 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "rest_framework/views.py",
+          "line": 324,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/views.py",
+          "line": 465,
+          "code": "B009",
+          "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_throttling.py",
+          "line": 87,
+          "code": "B007",
+          "message": "Loop control variable `dummy` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_throttling.py",
+          "line": 105,
+          "code": "B007",
+          "message": "Loop control variable `dummy` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_throttling.py",
+          "line": 118,
+          "code": "B007",
+          "message": "Loop control variable `dummy` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_throttling.py",
+          "line": 138,
+          "code": "B007",
+          "message": "Loop control variable `dummy` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_throttling.py",
+          "line": 148,
+          "code": "B007",
+          "message": "Loop control variable `dummy` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_throttling.py",
+          "line": 336,
+          "code": "B007",
+          "message": "Loop control variable `idx` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_throttling.py",
+          "line": 379,
+          "code": "B010",
+          "message": "Do not call `setattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 11.609707999923558,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 227.63668599986886,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

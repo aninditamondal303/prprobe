@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "head_sha": "a180bde0fd965915718b070932418cabc831cee1",
+  "base_sha": "02d9bfc2ddee0ddf1d6e9cb0e23a52b80fdb4242",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "24 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "rest_framework/fields.py",
+          "line": 115,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/fields.py",
+          "line": 450,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/fields.py",
+          "line": 457,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/fields.py",
+          "line": 471,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/fields.py",
+          "line": 600,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/fields.py",
+          "line": 674,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `1` and `True` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/fields.py",
+          "line": 684,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `0` and `0.0` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/fields.py",
+          "line": 685,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `0.0` and `False` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 213,
+          "code": "B018",
+          "message": "Found useless attribute access. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 250,
+          "code": "B018",
+          "message": "Found useless attribute access. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 720,
+          "code": "F601",
+          "message": "Dictionary key literal `True` repeated (`True` hashes to the same value as `1`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 721,
+          "code": "F601",
+          "message": "Dictionary key literal `False` repeated (`False` hashes to the same value as `0`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 750,
+          "code": "F601",
+          "message": "Dictionary key literal `True` repeated (`True` hashes to the same value as `1`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 751,
+          "code": "F601",
+          "message": "Dictionary key literal `False` repeated (`False` hashes to the same value as `0`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 1074,
+          "code": "F601",
+          "message": "Dictionary key literal `1.0` repeated (`1.0` hashes to the same value as `1`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 1075,
+          "code": "F601",
+          "message": "Dictionary key literal `0.0` repeated (`0.0` hashes to the same value as `0`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 1088,
+          "code": "F601",
+          "message": "Dictionary key literal `1.0` repeated (`1.0` hashes to the same value as `1`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 1089,
+          "code": "F601",
+          "message": "Dictionary key literal `0.0` repeated (`0.0` hashes to the same value as `0`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 1123,
+          "code": "F601",
+          "message": "Dictionary key literal `1.0` repeated (`1.0` hashes to the same value as `1`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 1124,
+          "code": "F601",
+          "message": "Dictionary key literal `0.0` repeated (`0.0` hashes to the same value as `0`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 1134,
+          "code": "F601",
+          "message": "Dictionary key literal `1.0` repeated (`1.0` hashes to the same value as `1`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 1135,
+          "code": "F601",
+          "message": "Dictionary key literal `0.0` repeated (`0.0` hashes to the same value as `0`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 1149,
+          "code": "F601",
+          "message": "Dictionary key literal `1.0` repeated (`1.0` hashes to the same value as `1`)",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_fields.py",
+          "line": 1150,
+          "code": "F601",
+          "message": "Dictionary key literal `3.0` repeated (`3.0` hashes to the same value as `3`)",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 12.956396999925346,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 241.87676299993655,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}
