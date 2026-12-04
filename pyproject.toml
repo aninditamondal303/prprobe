@@ -12,24 +12,24 @@ license = { text = "MIT" }
 authors = [{ name = "Anindita Mondal" }]
 # Runtime dependencies are pinned exactly for reproducible reviews and benchmark runs.
 dependencies = [
-  "pydantic==2.13.5",
+  "pydantic==2.14.4",
   "httpx==0.29.0",
   "unidiff==1.0.1",
-  "PyYAML==6.0.3",
+  "PyYAML==6.0.4",
 ]
 
 [project.optional-dependencies]
 dev = [
-  "pytest==9.1.1",
+  "pytest==9.2.0",
   "pytest-cov==7.1.0",
   "respx==0.23.1",
-  "ruff==0.16.9",
-  "mypy==2.3.1",
-  "types-PyYAML==6.0.12.20250915",
+  "ruff==0.17.6",
+  "mypy==2.4.1",
+  "types-PyYAML==6.0.12.20261122",
 ]
 # Analysis tools executed inside the sandbox job only.
 sandbox = [
-  "ruff==0.16.9",
+  "ruff==0.17.6",
   "bandit==1.9.4",
 ]
 
