@@ -192,3 +192,9 @@ class _Parser:
     def parse_args(self, _argv: object) -> object:
         self.args.func = self.fn  # type: ignore[attr-defined]
         return self.args
+
+
+def test_cli_review_warns_when_key_missing(utils_repo, capsys, monkeypatch) -> None:  # type: ignore[no-untyped-def]
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    rc = cli.main(["review", "--repo", "o/r", "--pr", "5", "--repo-dir", str(utils_repo.root), "--provider", "gemini"])
+    assert rc == 0 and "::warning" in capsys.readouterr().out
