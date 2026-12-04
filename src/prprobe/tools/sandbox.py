@@ -193,7 +193,9 @@ def run_bandit(root: Path, files: list[str], timeout: float = 120) -> ToolResult
 
 
 _PYTEST_FAIL = re.compile(r"^(FAILED|ERROR) (\S+?)(?: - (.*))?$", re.MULTILINE)
-_PYTEST_SUMMARY = re.compile(r"^=+ (.*(passed|failed|error|no tests ran).*) =+$", re.MULTILINE)
+_PYTEST_SUMMARY = re.compile(
+    r"^(?:=+ )?(\d+ (?:passed|failed|errors?)\b.* in [\d.]+s.*?|no tests ran.*?)(?: =+)?$", re.MULTILINE
+)
 
 
 def select_tests(root: Path, files: list[str], limit: int = 25) -> list[str]:
