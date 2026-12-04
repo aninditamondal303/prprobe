@@ -73,6 +73,7 @@ def test_pytest_detects_regression_vs_base(tmp_path: Path) -> None:
     assert res.status == ResultStatus.FAILED
     assert res.items[0].code == "test_calc.py::test_add"
     assert "passes on base, fails on head" in res.items[0].message
+    assert "1 failed" in res.summary  # pytest -q summary is parsed (no "=" banner)
 
 
 def test_pytest_clean_and_skipped(tmp_path: Path) -> None:
