@@ -11,8 +11,9 @@ the LLM key.
 [![CI](https://github.com/aninditamondal303/prprobe/actions/workflows/ci.yml/badge.svg)](https://github.com/aninditamondal303/prprobe/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/aninditamondal303/prprobe/actions/workflows/codeql.yml/badge.svg)](https://github.com/aninditamondal303/prprobe/actions/workflows/codeql.yml)
 
-> **Status (2026-11-30):** core agent, sandbox, GitHub Action, security tests and the benchmark
-> dataset are implemented and tested offline (see [PROJECT_STATUS.md](PROJECT_STATUS.md)).
+> **Status (2026-12-04):** core agent, sandbox, GitHub Action, security tests and the benchmark
+> dataset are implemented; CI, CodeQL and the sandbox container test are green on GitHub
+> (see [PROJECT_STATUS.md](PROJECT_STATUS.md)).
 > Live-model benchmark and ablation numbers are **not yet measured**; they will be added here
 > from real runs only.
 
@@ -193,6 +194,8 @@ Recorded as it happens during development:
   finding's `title` *property*. A unit test caught it; the walker now distinguishes property
   names from schema keywords.
 - **JSON OpenAPI files were not detected** because detection assumed YAML-style line starts.
+- **pytest summaries were not parsed in the container**: `pytest -q` prints `1 failed in 0.12s`
+  without the `====` banner the parser expected. The CI smoke test exposed it (PR #17).
 - **GitHub Models** would have been the natural free LLM for an Action, but it was retired on 2026-07-30.
 
 ## Future improvements

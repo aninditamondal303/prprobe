@@ -21,6 +21,7 @@ from prprobe.config import ReviewConfig, load_config
 from prprobe.context.repo import Repo
 from prprobe.diff.parser import parse_diff
 from prprobe.github.client import GitHubClient
+from prprobe.llm.base import LLMError
 from prprobe.llm.factory import make_provider
 from prprobe.logs import EventLogger
 from prprobe.models import ReviewResult
@@ -117,6 +118,12 @@ def cmd_review(args: argparse.Namespace) -> int:
     redactor = Redactor()
     logger = EventLogger(redactor, run_id=uuid.uuid4().hex[:8])
     config = _config(args)
+    try:
+        provider = make_provider(config.provider)
+    except LLMError as exc:
+        # Not configured (e.g. secret missing, or a fork without access): warn, don't fail CI.
+        print(f"::warning title=PRobe not configured::{exc}. Add the API key as a repository secret.")
+        return 0
     token = os.environ.get("GITHUB_TOKEN", "")
     gh = GitHubClient(token, args.repo)
     pr = gh.get_pull(args.pr)
@@ -142,7 +149,7 @@ def cmd_review(args: argparse.Namespace) -> int:
             sandbox = None
 
     agent = ReviewAgent(
-        make_provider(config.provider),
+        provider,
         config,
         AgentContext(repo=ctx_repo, diff=diff, base_repo=base_repo, sandbox=sandbox),
         PRInfo(
