@@ -1,0 +1,218 @@
+name: "PRobe AI Reviewer"
+description: "Evidence-first, tool-using AI pull request reviewer that only comments when it can back a finding up."
+author: "Anindita Mondal"
+branding:
+  icon: "search"
+  color: "purple"
+
+# Two modes, run in two separate workflows (see README "Security architecture"):
+#   mode: sandbox -> on `pull_request`; executes analysers against untrusted PR code with NO secrets,
+#                    inside a network-less, read-only, unprivileged container. Uploads a report.
+#   mode: review  -> on `workflow_run`; has the LLM key and permission to comment, but NEVER executes
+#                    PR code. Reads the PR head as data and treats the sandbox report as untrusted.
+inputs:
+  mode:
+    description: "'sandbox' or 'review'"
+    required: true
+  provider:
+    description: "LLM provider: gemini | groq"
+    default: "gemini"
+  model:
+    description: "Model id (e.g. gemini-3.5-flash-lite, openai/gpt-oss-120b)"
+    default: "gemini-3.5-flash-lite"
+  gemini-api-key:
+    description: "Gemini API key (review mode)"
+    default: ""
+  groq-api-key:
+    description: "Groq API key (review mode)"
+    default: ""
+  github-token:
+    description: "Token for reading the PR and posting the review"
+    default: ${{ github.token }}
+  max-steps:
+    description: "Maximum agent tool-calling steps per diff chunk"
+    default: "12"
+  max-cost-usd:
+    description: "Hard cost budget per review (list price, USD)"
+    default: "0.25"
+  max-input-tokens:
+    description: "Hard input-token budget per review"
+    default: "300000"
+  max-files:
+    description: "Maximum number of changed files analysed (highest risk first)"
+    default: "25"
+  max-comments:
+    description: "Maximum review comments posted"
+    default: "8"
+  severity-threshold:
+    description: "Minimum severity to post: low | medium | high | critical"
+    default: "medium"
+  min-confidence:
+    description: "Minimum confidence (0-1) to post"
+    default: "0.7"
+  enabled-tools:
+    description: "Comma-separated sandbox analysers: ruff,bandit,pytest,deps,openapi"
+    default: "ruff,bandit,pytest,deps,openapi"
+  install-deps:
+    description: "Sandbox mode: install the PR's Python dependencies (in the container) so tests can run"
+    default: "true"
+  python-version:
+    description: "Python used to run PRobe itself"
+    default: "3.12"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Validate mode
+      shell: bash
+      env:
+        MODE: ${{ inputs.mode }}
+      run: |
+        case "$MODE" in sandbox|review) ;; *) echo "::error::mode must be 'sandbox' or 'review'"; exit 1;; esac
+
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install PRobe (from the pinned action source)
+      shell: bash
+      run: python -m pip install --disable-pip-version-check "${{ github.action_path }}"
+
+    # ------------------------------------------------------------------ sandbox mode
+    - name: "Sandbox: check out PR head (data only, no credentials persisted)"
+      if: inputs.mode == 'sandbox'
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ github.event.pull_request.head.sha }}
+        fetch-depth: 0
+        persist-credentials: false
+        path: prprobe-head
+
+    - name: "Sandbox: prepare base worktree and diff"
+      if: inputs.mode == 'sandbox'
+      shell: bash
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        set -euo pipefail
+        OUT="$RUNNER_TEMP/prprobe-out"; mkdir -p "$OUT" "$RUNNER_TEMP/prprobe-deps"
+        chmod 0777 "$OUT" "$RUNNER_TEMP/prprobe-deps"
+        git -C prprobe-head worktree add --detach "$RUNNER_TEMP/prprobe-base" "$BASE_SHA"
+        git -C prprobe-head diff --no-color --no-ext-diff --no-textconv "$BASE_SHA...$HEAD_SHA" > "$OUT/pr.diff"
+
+    - name: "Sandbox: build analysis image"
+      if: inputs.mode == 'sandbox'
+      shell: bash
+      run: docker build -q -t prprobe-sandbox -f "${{ github.action_path }}/docker/sandbox.Dockerfile" "${{ github.action_path }}"
+
+    - name: "Sandbox: install PR dependencies (container, no secrets)"
+      if: inputs.mode == 'sandbox' && inputs.install-deps == 'true'
+      shell: bash
+      run: |
+        timeout 900 docker run --rm --cap-drop ALL --security-opt no-new-privileges \
+          --pids-limit 512 --memory 3g --cpus 2 \
+          -v "$GITHUB_WORKSPACE/prprobe-head:/work/head:ro" \
+          -v "$RUNNER_TEMP/prprobe-deps:/deps" \
+          prprobe-sandbox install_pr_deps || echo "dependency installation failed; continuing"
+
+    - name: "Sandbox: run analysers (no network, read-only, unprivileged)"
+      if: inputs.mode == 'sandbox'
+      shell: bash
+      env:
+        TOOLS: ${{ inputs.enabled-tools }}
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        timeout 1200 docker run --rm --network none --read-only --tmpfs /tmp:rw,size=1g \
+          --cap-drop ALL --security-opt no-new-privileges --pids-limit 512 --memory 3g --cpus 2 \
+          -v "$GITHUB_WORKSPACE/prprobe-head:/work/head:ro" \
+          -v "$RUNNER_TEMP/prprobe-base:/work/base:ro" \
+          -v "$RUNNER_TEMP/prprobe-deps:/deps:ro" \
+          -v "$RUNNER_TEMP/prprobe-out:/out" \
+          prprobe-sandbox prprobe sandbox --head /work/head --base /work/base --diff /out/pr.diff \
+            --out /out/report.json --tools "$TOOLS" --head-sha "$HEAD_SHA" --base-sha "$BASE_SHA" \
+            --child-pythonpath /deps
+
+    - name: "Sandbox: upload report"
+      if: inputs.mode == 'sandbox' && always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: prprobe-sandbox
+        path: ${{ runner.temp }}/prprobe-out/report.json
+        retention-days: 3
+        if-no-files-found: warn
+
+    # ------------------------------------------------------------------ review mode
+    - name: "Review: resolve PR from the trusted event head SHA"
+      id: resolve
+      if: inputs.mode == 'review'
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      run: prprobe resolve --repo "$GITHUB_REPOSITORY" --head-sha "$HEAD_SHA"
+
+    - name: "Review: download sandbox report (treated as untrusted)"
+      if: inputs.mode == 'review' && steps.resolve.outputs.skip == 'false'
+      continue-on-error: true
+      uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        name: prprobe-sandbox
+        run-id: ${{ github.event.workflow_run.id }}
+        github-token: ${{ inputs.github-token }}
+        path: ${{ runner.temp }}/prprobe-artifact
+
+    - name: "Review: check out PR head as data (never executed)"
+      if: inputs.mode == 'review' && steps.resolve.outputs.skip == 'false'
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: ${{ steps.resolve.outputs.head_repo }}
+        ref: ${{ steps.resolve.outputs.head_sha }}
+        persist-credentials: false
+        path: prprobe-head
+
+    - name: "Review: check out base as data"
+      if: inputs.mode == 'review' && steps.resolve.outputs.skip == 'false'
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        ref: ${{ steps.resolve.outputs.base_sha }}
+        persist-credentials: false
+        path: prprobe-base
+
+    - name: "Review: run agent and publish"
+      if: inputs.mode == 'review' && steps.resolve.outputs.skip == 'false'
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        GEMINI_API_KEY: ${{ inputs.gemini-api-key }}
+        GROQ_API_KEY: ${{ inputs.groq-api-key }}
+        PRPROBE_PROVIDER: ${{ inputs.provider }}
+        PRPROBE_MODEL: ${{ inputs.model }}
+        PRPROBE_MAX_STEPS: ${{ inputs.max-steps }}
+        PRPROBE_MAX_COST_USD: ${{ inputs.max-cost-usd }}
+        PRPROBE_MAX_INPUT_TOKENS: ${{ inputs.max-input-tokens }}
+        PRPROBE_MAX_FILES: ${{ inputs.max-files }}
+        PRPROBE_MAX_COMMENTS: ${{ inputs.max-comments }}
+        PRPROBE_SEVERITY_THRESHOLD: ${{ inputs.severity-threshold }}
+        PRPROBE_MIN_CONFIDENCE: ${{ inputs.min-confidence }}
+        PRPROBE_ENABLED_TOOLS: ${{ inputs.enabled-tools }}
+        PR_NUMBER: ${{ steps.resolve.outputs.number }}
+        HEAD_SHA: ${{ steps.resolve.outputs.head_sha }}
+      run: |
+        CONFIG_ARG=()
+        if [ -f prprobe-base/.prprobe.yml ]; then CONFIG_ARG=(--config prprobe-base/.prprobe.yml); fi
+        prprobe review --repo "$GITHUB_REPOSITORY" --pr "$PR_NUMBER" \
+          --repo-dir prprobe-head --base-dir prprobe-base \
+          --sandbox-report "$RUNNER_TEMP/prprobe-artifact/report.json" \
+          --expected-head-sha "$HEAD_SHA" "${CONFIG_ARG[@]}" \
+          --output "$RUNNER_TEMP/prprobe-result.json" --publish
+
+    - name: "Review: keep result for auditing"
+      if: inputs.mode == 'review' && steps.resolve.outputs.skip == 'false' && always()
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: prprobe-review-result
+        path: ${{ runner.temp }}/prprobe-result.json
+        retention-days: 14
+        if-no-files-found: ignore
