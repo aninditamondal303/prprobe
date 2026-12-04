@@ -38,3 +38,11 @@ names, PR title/body, commit messages, dependency manifests, and therefore anyth
 - **Container isolation** relies on Docker on a GitHub-hosted VM; a kernel or Docker escape would
   reach the sandbox job's VM, which still holds no secrets.
 - The base image tag (`python:3.12-slim`) is pinned by tag, not digest; Dependabot watches it.
+
+## CodeQL findings on `action.yml`
+- *Code injection* (expressions interpolated into `run:`): fixed by passing values through `env:`.
+- *Checkout of untrusted code in a non-privileged context* (3 alerts): intentional. The sandbox
+  checkout exists so analysers can run on the PR — in a job with no secrets and inside the
+  network-less container. The two review-job checkouts are read as data only; nothing from them is
+  installed or executed, and credentials are not persisted. These alerts are expected for this
+  design and can be dismissed as "won't fix" with this rationale.
