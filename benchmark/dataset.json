@@ -1,0 +1,1809 @@
+{
+ "meta": {
+  "version": 1,
+  "description": "PRobe benchmark: historical bug-introducing and clean PRs from public Python repos.",
+  "rubric": "benchmark/LABELING_RUBRIC.md",
+  "counts": {
+   "bug": 39,
+   "clean": 30,
+   "heldout": 55,
+   "dev": 14
+  }
+ },
+ "examples": [
+  {
+   "id": "encode/django-rest-framework#4035",
+   "repo": "encode/django-rest-framework",
+   "pr": 4035,
+   "url": "https://github.com/encode/django-rest-framework/pull/4035",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "78e4ea0d6e88a7b355ec3e790ef0e8f95859ca2d",
+   "head": "019c6db759ed5aa765c26a895bbcc6953e62f423",
+   "merge_commit": "019c6db759ed5aa765c26a895bbcc6953e62f423",
+   "title": "Fix the string_types / text_types confusion introduced in #4025",
+   "description": "",
+   "locations": [
+    {
+     "file": "rest_framework/authentication.py",
+     "lines": [
+      10,
+      23
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "Imports `text_types` from django.utils.six, which does not exist (the name is `text_type`). Importing rest_framework.authentication raises ImportError.",
+   "fix_pr": 4041,
+   "fix_commit": "10a080d395b8f1fc5cef0778cd2a40c3d81dfe19",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "encode/django-rest-framework#8979",
+   "repo": "encode/django-rest-framework",
+   "pr": 8979,
+   "url": "https://github.com/encode/django-rest-framework/pull/8979",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "d252d22343b9c9688db77b59aa72dabd540bd252",
+   "head": "e2a4559c03247f69e85b2e0e7ede4e8b6201adc2",
+   "merge_commit": "e2a4559c03247f69e85b2e0e7ede4e8b6201adc2",
+   "title": "Fix validation for ListSerializer",
+   "description": "* fix: Make the instance variable of child serializer point to the correct list object instead of the entire list when validating ListSerializer\n\n* fix formatting issues for list serializer validation fix\n\n* fix imports sorting for list serializer tests\n\n* remove django 2.2 from docs index (#8982)\n\n* Declared Django 4.2 support in README.md (#8985)\n\n* Fix Links in Documentation to Django `reverse` and `reverse_lazy` (#8986)\n\n* Fix Django Docs url in reverse.md\n\nDjango URLs of the documentation of `reverse` and `reverse_lazy` were wrong.\n\n* Update reverse.md\n\n* fix URLPathVersioning reverse fallback (#7247)\n\n* fix URLPathVersioning reverse fallback\n\n* add test for URLPathVersioning reverse fallback\n\n* Update tests/test_versioning.py\n\n---------\n\n\n\n\n* Make set_value a method within `Serializer` (#8001)\n\n* Make set_value a static method for Serializers\n\nAs an alternative to #7671, let the method be overridden if needed. As\nthe function is only used for serializers, it has a better place in the\nSerializer class.\n\n* Set `set_value` as an object (non-static) method\n\n* Add tests for set_value()\n\nThese tests follow the examples given in the method.\n\n* fix: Make the instance variable of child serializer point to the correct list object instead of the entire list when validating ListSerializer\n\n* Make set_value a method within `Serializer` (#8001)\n\n* Make set_value a static method for Serializers\n\nAs an alternative to #7671, let the method be overridden if needed. As\nthe function is only used for serializers, it has a better place in the\nSerializer class.\n\n* Set `set_value` as an object (non-static) method\n\n* Add tests for set_value()\n\nThese tests follow the examples given in the method.\n\n* fix: Make the instance variable of child serializer point to the correct list object instead of the entire list when validating ListSerializer\n\n* fix: Make the instance variable of child serializer point to the correct list object instead of the entire list when validating ListSerializer\n\n* fix formatting issues for list serializer validation fix\n\n* fix: Make the instance variable of child serializer point to the correct list object instead of the entire list when validating ListSerializer\n\n* fix formatting issues for list serializer validation fix\n\n* fix linting\n\n* Update rest_framework/serializers.py\n\n\n\n* Update rest_framework/serializers.py\n\n\n\n* fix: instance variable in list serializer, remove commented code\n\n---------",
+   "locations": [
+    {
+     "file": "rest_framework/serializers.py",
+     "lines": [
+      613,
+      614,
+      615,
+      616,
+      692,
+      693,
+      694,
+      695,
+      696,
+      697
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "ListSerializer now asserts len(data) == len(instance) and assigns child.instance by index. Valid bulk updates where the payload is a subset or differently ordered fail or validate against the wrong instance; the change was reverted after regression reports.",
+   "fix_pr": 9283,
+   "fix_commit": "a677b09729ed71014d65b90a86f75c47bf7ae32f",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "jd/tenacity#679",
+   "repo": "jd/tenacity",
+   "pr": 679,
+   "url": "https://github.com/jd/tenacity/pull/679",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "69b3fee7bd8ba900782da918b339f05b52272419",
+   "head": "e6ef84a1cebc01963106b1aecd598393054e0277",
+   "merge_commit": "e6ef84a1cebc01963106b1aecd598393054e0277",
+   "title": "refactor: drop always-true truthiness checks and enable truthy-bool",
+   "description": "`truthy-bool` reports objects tested for truthiness that implement neither\n`__bool__` nor `__len__`, and so can only ever be true. Three sites:\n\n`BaseRetrying._run_wait` and `AsyncRetrying._run_wait` both guarded the\nwait call with `if self.wait:`. `wait` is typed `WaitBaseT` and defaults to\na `wait_none()` instance, so it is never falsy and the `sleep = 0.0` branch\nhas been dead since 17aefd9 -- a leftover from when the surrounding code\nstill used `if self.after is not None:` style guards. Call `self.wait`\nunconditionally.\n\n`if tornado:` guarded the optional import in two places. mypy only ever\nsees the `try` branch, so it resolves the name to the module and reads the\ntest as always-true. Compute `_HAS_TORNADO` once and branch on that\ninstead; this also keeps `tornado.gen` fully typed, which annotating the\nname as `ModuleType | None` would have thrown away.",
+   "locations": [
+    {
+     "file": "tenacity/__init__.py",
+     "lines": [
+      411
+     ]
+    },
+    {
+     "file": "tenacity/asyncio/__init__.py",
+     "lines": [
+      145,
+      146,
+      147
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "Removes the `if self.wait:` guard. Retrying(wait=None) or wait=0 (e.g. sum([]) of strategies) now calls None/0 on the first retry and raises TypeError outside the attempt's try/except.",
+   "fix_pr": 694,
+   "fix_commit": "389aab8b2688f7a1df41c2dd7797eeb18c8baff9",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "jd/tenacity#253",
+   "repo": "jd/tenacity",
+   "pr": 253,
+   "url": "https://github.com/jd/tenacity/pull/253",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "0f1786df4842a0c280f57c648cd4e17b8d8ea0b3",
+   "head": "78a462eb71e13698fd0b8643b6c4336291ee013a",
+   "merge_commit": "78a462eb71e13698fd0b8643b6c4336291ee013a",
+   "title": "Make AsyncRetrying callable (as Retrying class)",
+   "description": "* Update _asyncio.py\n\nNot entirely sure, but I would say that this line should be added so that it follows the same structure that `Retrying` class.\n\n* __call__ must be implemented by all BaseRetrying classes\n\n* Fix import order\n\n* Python 2.7 abstract classes compatibility\n\n* Making pep8 happy again\n\n* Keep call method in Retying for backwards compatibility\n\n* Making pep8 happy again",
+   "locations": [
+    {
+     "file": "tenacity/__init__.py",
+     "lines": [
+      435
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "Deprecated Retrying.call() invokes self.__call__(self, *args, **kwargs): `self` is passed twice (shifting the wrapped function's arguments) and the result is not returned.",
+   "fix_pr": 258,
+   "fix_commit": "d66af82a70dd9af24a7953c6ae5f02d8f198d10f",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "marshmallow-code/marshmallow#2894",
+   "repo": "marshmallow-code/marshmallow",
+   "pr": 2894,
+   "url": "https://github.com/marshmallow-code/marshmallow/pull/2894",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "213ee3a020e24fb26ead3a2285ba0402c90080ce",
+   "head": "19ca8dce2d5bde94509a4a89e495f35c695442d5",
+   "merge_commit": "19ca8dce2d5bde94509a4a89e495f35c695442d5",
+   "title": "Fix Constant field rejecting None values during load",
+   "description": "* Fix Constant field rejecting None values during load\n\n\n\n* Update changelog and AUTHORS\n\n---------",
+   "locations": [
+    {
+     "file": "src/marshmallow/fields.py",
+     "lines": [
+      2068,
+      2069
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "Constant passes load_default through Field.__init__, which rejects load_default together with required=True, so fields.Constant(x, required=True) raises ValueError at schema definition.",
+   "fix_pr": 2901,
+   "fix_commit": "070dde08bad456e743a0d2e1842c142a799a9568",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "sqlfluff/sqlfluff#2998",
+   "repo": "sqlfluff/sqlfluff",
+   "pr": 2998,
+   "url": "https://github.com/sqlfluff/sqlfluff/pull/2998",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "47c8bb29104761474e455ef2e6fdaa7a8cc20a56",
+   "head": "6ca3959e8733c4a195d0dcaca238708d5006097f",
+   "merge_commit": "6ca3959e8733c4a195d0dcaca238708d5006097f",
+   "title": "L027: Check table aliases exists",
+   "description": "* L027: Check table aliases exists\n\n* Apply Black",
+   "locations": [
+    {
+     "file": "src/sqlfluff/rules/L027.py",
+     "lines": [
+      76,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "The new qualified-alias check only considers aliases visible in the current select; valid references (e.g. to outer-query or other scoped aliases) are reported as errors. Reverted for false positives reported by users.",
+   "fix_pr": 3435,
+   "fix_commit": "64936963e1840a1fffa738b7d07e04ae20fd06c2",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/uvicorn#597",
+   "repo": "encode/uvicorn",
+   "pr": 597,
+   "url": "https://github.com/encode/uvicorn/pull/597",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "779fcf7547e14a49259063ca05be919453883a60",
+   "head": "ae0fd316f03dbef926e40216024dfb934417d48d",
+   "merge_commit": "ae0fd316f03dbef926e40216024dfb934417d48d",
+   "title": "Added asgi version and spec_version to scope",
+   "description": "* Added asgi version and spec_version to scope\nMinor import sort corrected in a test\n\n* Added correct asgi version depending on interface used\n\n* Lint\n\n* Forgot websockets\n\n* Added test for auto discovery of asgi interface\n\n* Seperated config scope for asgi and protocol scope test\n\n* Testing asgi_version\n\n* Dont need anything in tested fake apps\n\n* Flake8 !",
+   "locations": [
+    {
+     "file": "uvicorn/config.py",
+     "lines": [
+      205
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "asgi_version looks up self.interface in {'asgi2','asgi3'}; with --interface wsgi this raises KeyError while building the scope, crashing every WSGI request.",
+   "fix_pr": 730,
+   "fix_commit": "0380c4ec24983d9b40eea4645cef3c6991e662ce",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "arrow-py/arrow#592",
+   "repo": "arrow-py/arrow",
+   "pr": 592,
+   "url": "https://github.com/arrow-py/arrow/pull/592",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "470d7e46e464898563f59257b5ee69f51debedf7",
+   "head": "2e5031b473bcf10b99b9d7ff8a7e72499c412c07",
+   "merge_commit": "2e5031b473bcf10b99b9d7ff8a7e72499c412c07",
+   "title": "Updated setup.py with modern Python standards",
+   "description": "",
+   "locations": [
+    {
+     "file": "setup.py",
+     "lines": [
+      3,
+      10
+     ]
+    }
+   ],
+   "category": "dependency",
+   "explanation": "setup.py imports `arrow` to read __version__, which imports python-dateutil before it is installed, so installing from source fails in a clean environment.",
+   "fix_pr": 599,
+   "fix_commit": "f77546d8821304e0442be4c275d80e01c61c3a81",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/django-rest-framework#749",
+   "repo": "encode/django-rest-framework",
+   "pr": 749,
+   "url": "https://github.com/encode/django-rest-framework/pull/749",
+   "kind": "bug",
+   "merge_style": "merge",
+   "base": "624ce250cd666d647a8498dd6610ab84b459ee6f",
+   "head": "addf7e9b36a274506cc940744487977ee8a7b574",
+   "merge_commit": "9fdb661c593a3c042d7aa2cd4608ae5b81f8109c",
+   "title": "Clean basic nested serialization",
+   "description": "Clean basic nested serialization",
+   "locations": [
+    {
+     "file": "rest_framework/serializers.py",
+     "lines": [
+      37,
+      39
+     ]
+    }
+   ],
+   "category": "error_handling",
+   "explanation": "NestedValidationError assigns self.messages, which Django 1.6's ValidationError exposes as a read-only property, raising AttributeError instead of reporting nested errors.",
+   "fix_pr": 1216,
+   "fix_commit": "541871feca8f36a5e8eca07fffd4486149b083fe",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "psf/black#4332",
+   "repo": "psf/black",
+   "pr": 4332,
+   "url": "https://github.com/psf/black/pull/4332",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "ba88fc372eaed34abb33ea02d6860b185388d928",
+   "head": "e4aaa8a9947d951eb1e69979c3c58e197adbe40f",
+   "merge_commit": "e4aaa8a9947d951eb1e69979c3c58e197adbe40f",
+   "title": "Fix incorrect f-string tokenization",
+   "description": "",
+   "locations": [
+    {
+     "file": "src/blib2to3/pgen2/tokenize.py",
+     "lines": [
+      625,
+      626,
+      627,
+      628
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "The new condition only emits a STRING token when not inside an f-string, so complete string literals inside f-string replacement fields (STATE_IN_BRACES) are mis-tokenized and crash formatting.",
+   "fix_pr": 4339,
+   "fix_commit": "455de7703ea2c4144f8c1bb2c352974ac9b2403f",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "urllib3/urllib3#544",
+   "repo": "urllib3/urllib3",
+   "pr": 544,
+   "url": "https://github.com/urllib3/urllib3/pull/544",
+   "kind": "bug",
+   "merge_style": "merge",
+   "base": "f6a652a9d1728c7d9ce63494baac88f421eed744",
+   "head": "c1bb27c16c066bc3dc367ea72103ebf5edb7ccdb",
+   "merge_commit": "4d4fb55e76ff3893206bf036ff462c1e39782fa3",
+   "title": "Faster headers implementation.",
+   "description": "Faster headers implementation.",
+   "locations": [
+    {
+     "file": "urllib3/_collections.py",
+     "lines": [
+      23,
+      224,
+      226,
+      228,
+      229,
+      230
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "HTTPHeaderDict.add only keeps more than two values for cookie headers; for any other repeated header the third value replaces the stored pair, silently dropping earlier values.",
+   "fix_pr": 563,
+   "fix_commit": "af603b0a77b1a0effc454a9c06d78a90a95104d0",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "arrow-py/arrow#604",
+   "repo": "arrow-py/arrow",
+   "pr": 604,
+   "url": "https://github.com/arrow-py/arrow/pull/604",
+   "kind": "bug",
+   "merge_style": "merge",
+   "base": "eadd97b750f691b1f1870eb73a907d2f17d18a8e",
+   "head": "074dddf566093d6e10c97c00154aec3a4fd464ef",
+   "merge_commit": "ea1ccab5c25e7eaf73af29b76b6066f0039be599",
+   "title": "Allow factory.get() to construct with kwargs",
+   "description": "Allow factory.get() to construct with kwargs",
+   "locations": [
+    {
+     "file": "arrow/factory.py",
+     "lines": [
+      144
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "get(tzinfo='US/Pacific') with a string is treated as 'not a tzinfo instance' and falls into the wrong branch, so string time zones passed as a kwarg are no longer honoured.",
+   "fix_pr": 621,
+   "fix_commit": "f257cd7e0355e4fce66d6eed3cb75399f7fd2b11",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/django-rest-framework#9360",
+   "repo": "encode/django-rest-framework",
+   "pr": 9360,
+   "url": "https://github.com/encode/django-rest-framework/pull/9360",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "f30c0e2eedda410a7e6a0d1b351377a9084361b4",
+   "head": "17e95604f5056c4f5ceb40ca30cd349acd74c101",
+   "merge_commit": "17e95604f5056c4f5ceb40ca30cd349acd74c101",
+   "title": "Fix unique together validator doesn't respect condition's fields",
+   "description": "",
+   "locations": [
+    {
+     "file": "rest_framework/serializers.py",
+     "lines": [
+      1477
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "unique_together fields are compared with the serializer's field names instead of the model's, so serializers with SerializerMethodField or renamed fields get wrong/missing unique validators.",
+   "fix_pr": 9712,
+   "fix_commit": "e454758fb6edf1dcf5aa5417a388b940c871469c",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "encode/starlette#1322",
+   "repo": "encode/starlette",
+   "pr": 1322,
+   "url": "https://github.com/encode/starlette/pull/1322",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "881af38cc2e038de1f02e4fba7b7dab2df79b38a",
+   "head": "7c7ec5a7f72de360bafa938d14e2e1d6f4b6cb69",
+   "merge_commit": "7c7ec5a7f72de360bafa938d14e2e1d6f4b6cb69",
+   "title": "Remove port from Host routing regex",
+   "description": "",
+   "locations": [
+    {
+     "file": "starlette/routing.py",
+     "lines": [
+      149
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "compile_path strips everything after ':' in the trailing segment for every path (intended for host patterns with ports), so routes whose path contains ':' no longer match.",
+   "fix_pr": 1675,
+   "fix_commit": "b588ebed36c2934b33ad3b0221d79bd8b7a4817f",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "fastapi/fastapi#12117",
+   "repo": "fastapi/fastapi",
+   "pr": 12117,
+   "url": "https://github.com/fastapi/fastapi/pull/12117",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "7213d421f5bf0a4b9b8815e69a141550b4fc3f09",
+   "head": "aa21814a89853c17c139054a5c51f0bb1ea68a0a",
+   "merge_commit": "aa21814a89853c17c139054a5c51f0bb1ea68a0a",
+   "title": "\u267b\ufe0f Refactor deciding if `embed` body fields, do not overwrite fields, compute once per router, refactor internals in preparation for Pydantic models in `Form`, `Query` and others",
+   "description": "",
+   "locations": [
+    {
+     "file": "fastapi/dependencies/utils.py",
+     "lines": [
+      786
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "Form values are stored under field.name instead of field.alias, so form fields declared with an alias are not found during validation.",
+   "fix_pr": 12194,
+   "fix_commit": "88d4f2cb1814392f54011b2bbd3fe55c5f2a3278",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/uvicorn#1177",
+   "repo": "encode/uvicorn",
+   "pr": 1177,
+   "url": "https://github.com/encode/uvicorn/pull/1177",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "c67ffad08c555e1cfb9f8d7f6b88be46688fd730",
+   "head": "a9993bdf8dc9601f5339654286b92f1e7dd0f224",
+   "merge_commit": "a9993bdf8dc9601f5339654286b92f1e7dd0f224",
+   "title": "Add check if childs are still alive and shutdown instead of hanging",
+   "description": "* Add check if childs are still alive and shutdown instead of hanging\n\n* Revert multiprocessing change\n\n* Fix socket loop notation to keep consistency with server.py",
+   "locations": [
+    {
+     "file": "uvicorn/supervisors/basereload.py",
+     "lines": [
+      48,
+      49
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "The reloader stops watching as soon as the child process exits (e.g. an exception at import), instead of waiting for a file change and restarting it.",
+   "fix_pr": 1313,
+   "fix_commit": "c6a7db5682e8f39c81bd1e59ce64555a02115a67",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "fastapi/fastapi#637",
+   "repo": "fastapi/fastapi",
+   "pr": 637,
+   "url": "https://github.com/fastapi/fastapi/pull/637",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "933d4327fbea006ac022a526895fd282a7f752c5",
+   "head": "4e50f534591d2a9c286a33e7eef5463b1fd8a1fd",
+   "merge_commit": "4e50f534591d2a9c286a33e7eef5463b1fd8a1fd",
+   "title": ":bug: Fixing validator-caused incorrect output key order",
+   "description": "",
+   "locations": [
+    {
+     "file": "fastapi/utils.py",
+     "lines": [
+      62,
+      66
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "The cloned response model is created from __config__ only and gets the original __validators__ copied over, so validators run against a model that lacks the original fields/base and break.",
+   "fix_pr": 899,
+   "fix_commit": "70bdade23b25baa17eb6ebdf3b0fdcfcbf7984ad",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "fastapi/fastapi#1031",
+   "repo": "fastapi/fastapi",
+   "pr": 1031,
+   "url": "https://github.com/fastapi/fastapi/pull/1031",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "1ce67887b942cb87e3914f70e7407784be139a1e",
+   "head": "e26f94018c1a0c2be1c683247749edac2f607951",
+   "merge_commit": "e26f94018c1a0c2be1c683247749edac2f607951",
+   "title": ":recycle: Refactor serialize_response parameter name",
+   "description": "",
+   "locations": [
+    {
+     "file": "fastapi/routing.py",
+     "lines": [
+      62,
+      64,
+      66,
+      67,
+      68
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "With exclude_unset, the response model is dumped with .dict(exclude_unset=...) but without by_alias, so models using field aliases fail response validation.",
+   "fix_pr": 1074,
+   "fix_commit": "aea04ee32ee1942e6e1a904527bb8da6ba76abd9",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/starlette#984",
+   "repo": "encode/starlette",
+   "pr": 984,
+   "url": "https://github.com/encode/starlette/pull/984",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "7a783d3b0e381acd81079aa73058fa1394447ce4",
+   "head": "fe961dd22ca69741831d1beb5eac5de0da7d8878",
+   "merge_commit": "fe961dd22ca69741831d1beb5eac5de0da7d8878",
+   "title": "Allow usage of functools.partial async handlers",
+   "description": "* Allow usage of async partial methods\n\n* Added test for partial async endpoint\n\n* Double quotes vs single quotes\n\n* Support multiple levels of partials, check Python < 3.8\n\n* Skip coverage for py3.8 branch",
+   "locations": [
+    {
+     "file": "starlette/routing.py",
+     "lines": [
+      38,
+      39,
+      40
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "functools.partial objects are only unwrapped on Python < 3.8, but iscoroutinefunction does not see through partials of bound/class methods on 3.8+, so such async handlers are run as sync.",
+   "fix_pr": 1106,
+   "fix_commit": "fe908b1c29f2f890110a1e64813083ae314a2d9f",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/starlette#186",
+   "repo": "encode/starlette",
+   "pr": 186,
+   "url": "https://github.com/encode/starlette/pull/186",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "9f3dcb7d2b8556773e0d0bf7fd61311dded2ea35",
+   "head": "a7e0af0a9869056a0acb5726daaefb278900113b",
+   "merge_commit": "a7e0af0a9869056a0acb5726daaefb278900113b",
+   "title": "Implement session expiry with configurable maximum age",
+   "description": "* Set a maximum age for sessions\n\n* Test session expiry for full coverage\n\n* Fix mypy error\n\n* Handle old-style sessions (ie. no timestamp)",
+   "locations": [
+    {
+     "file": "starlette/middleware/sessions.py",
+     "lines": [
+      6,
+      34
+     ]
+    }
+   ],
+   "category": "error_handling",
+   "explanation": "Only BadTimeSignature/SignatureExpired are caught; a tampered or unsigned session cookie raises BadSignature, which propagates and returns HTTP 500 instead of starting an empty session.",
+   "fix_pr": 1264,
+   "fix_commit": "7e675a0b86db41e0a99bec2d97bad86633523ec1",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "marshmallow-code/marshmallow#911",
+   "repo": "marshmallow-code/marshmallow",
+   "pr": 911,
+   "url": "https://github.com/marshmallow-code/marshmallow/pull/911",
+   "kind": "bug",
+   "merge_style": "merge",
+   "base": "f1b0428dee11e3eb4f1230d353cb3db4b97ed54c",
+   "head": "8a3f3278bef7ee31ed89be366bc2f845de5cb951",
+   "merge_commit": "8d4335ad1f4eeb2c85ef389b48b34fd4cb9166f0",
+   "title": "Fixes #908: Nested field default unknown to RAISE",
+   "description": "Fixes #908: Nested field default unknown to RAISE",
+   "locations": [
+    {
+     "file": "marshmallow/fields.py",
+     "lines": [
+      396
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "Nested.unknown defaults to RAISE, overriding the nested schema's own `unknown` setting even when the Nested field did not specify one.",
+   "fix_pr": 963,
+   "fix_commit": "9735e36ac2f2a2526f5ede5211a85e5e368d402e",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/starlette#2211",
+   "repo": "encode/starlette",
+   "pr": 2211,
+   "url": "https://github.com/encode/starlette/pull/2211",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "e160a17c0897f359552ede70e827cc3fefaf1b22",
+   "head": "1a71441ed0240f0aea17b3807a1c26bef756e0c1",
+   "merge_commit": "1a71441ed0240f0aea17b3807a1c26bef756e0c1",
+   "title": "Upgraded to AnyIO 4.0",
+   "description": "",
+   "locations": [
+    {
+     "file": "starlette/middleware/base.py",
+     "lines": [
+      13,
+      14
+     ]
+    }
+   ],
+   "category": "dependency",
+   "explanation": "Imports `exceptiongroup` on Python < 3.11 although it is not a declared dependency, so importing BaseHTTPMiddleware raises ImportError when that backport is not installed.",
+   "fix_pr": 2231,
+   "fix_commit": "7349c60a813972b902a7be6daa7b9916668201ab",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "fastapi/fastapi#435",
+   "repo": "fastapi/fastapi",
+   "pr": 435,
+   "url": "https://github.com/fastapi/fastapi/pull/435",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "417a3ab140b0017b4a4462fa08816e1bd9e629fd",
+   "head": "73dbbeab554b8d94fffd934d951009f026491015",
+   "merge_commit": "73dbbeab554b8d94fffd934d951009f026491015",
+   "title": ":sparkles: Allow additional responses to use status ranges and \"default\"",
+   "description": "",
+   "locations": [
+    {
+     "file": "fastapi/openapi/utils.py",
+     "lines": [
+      52,
+      203,
+      209
+     ]
+    }
+   ],
+   "category": "api_contract",
+   "explanation": "Response keys are upper-cased, turning the OpenAPI 'default' response into 'DEFAULT', which is invalid OpenAPI and does not match the lowercase 'default' entry in status_code_ranges.",
+   "fix_pr": 489,
+   "fix_commit": "55c4b5fb0bd260765b6eedbf8c200caa3cdc670e",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/django-rest-framework#2215",
+   "repo": "encode/django-rest-framework",
+   "pr": 2215,
+   "url": "https://github.com/encode/django-rest-framework/pull/2215",
+   "kind": "bug",
+   "merge_style": "merge",
+   "base": "59b2ad542580eb93243c4403ded4c2b4dc8518c2",
+   "head": "88900a0844f1b0cd996235ae0f99105563ae6473",
+   "merge_commit": "fca91750293d2a1ef6f4f7e8bf5dad009df5a935",
+   "title": "Better serializer errors for nested writes.",
+   "description": "Better serializer errors for nested writes.",
+   "locations": [
+    {
+     "file": "rest_framework/serializers.py",
+     "lines": [
+      589,
+      608
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "raise_errors_on_nested_writes references `validated_attrs`, which is not defined anywhere, so any create()/update() on a serializer with a nested or dotted-source field raises NameError.",
+   "fix_pr": 2224,
+   "fix_commit": "8553858e7364e17ef4225c2153e9bc6acd1e1255",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/django-rest-framework#8970",
+   "repo": "encode/django-rest-framework",
+   "pr": 8970,
+   "url": "https://github.com/encode/django-rest-framework/pull/8970",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "02d9bfc2ddee0ddf1d6e9cb0e23a52b80fdb4242",
+   "head": "a180bde0fd965915718b070932418cabc831cee1",
+   "merge_commit": "a180bde0fd965915718b070932418cabc831cee1",
+   "title": "Permit mixed casing of string values for BooleanField validation",
+   "description": "* be more permissive of mixed casing in validating strings for BooleanField values\n\n* undo unnecessary change\n\n* lint",
+   "locations": [
+    {
+     "file": "rest_framework/fields.py",
+     "lines": [
+      712,
+      714,
+      716
+     ]
+    }
+   ],
+   "category": "error_handling",
+   "explanation": "to_representation tests `value in self.TRUE_VALUES` (a set); unhashable values such as lists or dicts raise TypeError instead of falling back to bool(value).",
+   "fix_pr": 9973,
+   "fix_commit": "2a910c8c2b31b857db7695c83d27ef3cf70a4054",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/django-rest-framework#4764",
+   "repo": "encode/django-rest-framework",
+   "pr": 4764,
+   "url": "https://github.com/encode/django-rest-framework/pull/4764",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "8579683170b5588d7869a5ec3537341b6066aadc",
+   "head": "11fd3bf1085e51f1b753953a495a6ba8aa1b5421",
+   "merge_commit": "11fd3bf1085e51f1b753953a495a6ba8aa1b5421",
+   "title": "Add disabling of declared fields on serializer subclasses",
+   "description": "* Add test for disabling declared fields on child\n* Check that declared base field is not in attrs\n* Update meta inheritance docs to include serializer\n* Test that meta fields cannot be declared as None\n* Add docs example for declarative field disabling",
+   "locations": [
+    {
+     "file": "rest_framework/serializers.py",
+     "lines": [
+      308,
+      309,
+      310,
+      311,
+      312
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "Declared fields are collected by walking direct bases in reverse instead of the MRO, so with multiple inheritance a field overridden in one base can be replaced by another base's field.",
+   "fix_pr": 6980,
+   "fix_commit": "b8c369c4cf4fef055cb69e60fefe4eb7f1821e62",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "python-attrs/attrs#1187",
+   "repo": "python-attrs/attrs",
+   "pr": 1187,
+   "url": "https://github.com/python-attrs/attrs/pull/1187",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "46a03dcef6d2698aa5934a1ee00d9523564dcd8c",
+   "head": "c2824ac30f315bfbc7398960c6831d68ecc9edb4",
+   "merge_commit": "c2824ac30f315bfbc7398960c6831d68ecc9edb4",
+   "title": "Pass args from `__init__` to `__attrs_pre_init__` if requested",
+   "description": "* Pass args from `__init__` to `__attrs_pre_init__` if requested\n\nDetect if `__attrs_pre_init__` has arguments besides `self`\nusing `inspect.signature`. If so, pass `__attrs_pre_init__`\nthe same arguments that `__init__` (or `__attrs_init__`)\nexpects.\n\n* Add changelog entry for `__attrs_pre_init__` args changes\n\n* Don't use monkeypatch in new code\n\n* Clarify docs\n\n* Missed one monkeypatching\n\n---------",
+   "locations": [
+    {
+     "file": "src/attr/_make.py",
+     "lines": [
+      2384,
+      2385
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "kw_only_args entries already contain defaults (e.g. 'x=attr_dict[...]'), so building '%s=%s' % (kw_arg, kw_arg) yields invalid code and class creation fails with SyntaxError when __attrs_pre_init__ takes arguments and kw_only attributes have defaults.",
+   "fix_pr": 1319,
+   "fix_commit": "09161fc9181bf94aa3bbc5509c663d736a9553dc",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/httpx#1338",
+   "repo": "encode/httpx",
+   "pr": 1338,
+   "url": "https://github.com/encode/httpx/pull/1338",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "0eed6a37340ba9d073da69574409be0d817ecae7",
+   "head": "c725387b2deee4035bab43c564df0bbccaf99c52",
+   "merge_commit": "c725387b2deee4035bab43c564df0bbccaf99c52",
+   "title": "Preserve header casing",
+   "description": "",
+   "locations": [
+    {
+     "file": "httpx/_models.py",
+     "lines": [
+      662,
+      663
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "Headers.update assigns each raw item via __setitem__, so repeated headers in the update (e.g. several Set-Cookie) collapse to the last value.",
+   "fix_pr": 2038,
+   "fix_commit": "321d4aa5097fe7f24cdfed7191c44de589294780",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "more-itertools/more-itertools#71",
+   "repo": "more-itertools/more-itertools",
+   "pr": 71,
+   "url": "https://github.com/more-itertools/more-itertools/pull/71",
+   "kind": "bug",
+   "merge_style": "merge",
+   "base": "fd184ea8a8ec675e6c7a58af41870876f302cf24",
+   "head": "02699f292609b97f7fe1ec951bea0f9989d00427",
+   "merge_commit": "f693a843d2c5aeec5d4c3b08d0f6d1257a5de5b7",
+   "title": "Indexing and slicing of peekables",
+   "description": "Indexing and slicing of peekables",
+   "locations": [
+    {
+     "file": "more_itertools/more.py",
+     "lines": [
+      162,
+      163,
+      165,
+      166,
+      167,
+      168,
+      171,
+      173,
+      175,
+      176
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "peekable slicing special-cases negative indices and start > stop by adjusting `stop`, which returns wrong items for slices such as p[-3:] or reversed ranges compared with list slicing.",
+   "fix_pr": 148,
+   "fix_commit": "4c053075eaf9d366360d4f0d7384797d27f7c6a5",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "urllib3/urllib3#949",
+   "repo": "urllib3/urllib3",
+   "pr": 949,
+   "url": "https://github.com/urllib3/urllib3/pull/949",
+   "kind": "bug",
+   "merge_style": "merge",
+   "base": "c1462c2f738d310f9335ad60f4e341905a83014d",
+   "head": "0a2a2dc49814c8b2c980e02c0def3b5d63cea954",
+   "merge_commit": "65b8c52c16dee5c3a523de2c1c21853ba0e581f2",
+   "title": "Add `enforce_content_length` for responses",
+   "description": "Add `enforce_content_length` for responses",
+   "locations": [
+    {
+     "file": "urllib3/exceptions.py",
+     "lines": [
+      208,
+      209,
+      210
+     ]
+    }
+   ],
+   "category": "error_handling",
+   "explanation": "IncompleteRead passes a formatted message as httplib's `partial` argument, so .partial and .expected are wrong and the exception's repr is misleading.",
+   "fix_pr": 973,
+   "fix_commit": "7cab63c0e220b27635964e39b19b8a0c6e24afa2",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "encode/httpx#1021",
+   "repo": "encode/httpx",
+   "pr": 1021,
+   "url": "https://github.com/encode/httpx/pull/1021",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "838f417ce0245e843f7147fb7ba1d30e5418b1a3",
+   "head": "b4811664817ceb42ca16ddea71dc05ac649e1088",
+   "merge_commit": "b4811664817ceb42ca16ddea71dc05ac649e1088",
+   "title": "Refactor ASGITransport.request()",
+   "description": "",
+   "locations": [
+    {
+     "file": "httpx/_transports/asgi.py",
+     "lines": [
+      151
+     ]
+    }
+   ],
+   "category": "error_handling",
+   "explanation": "With raise_app_exceptions=False the exception is still re-raised whenever the app fails before completing the response, so the option does not suppress app exceptions as documented.",
+   "fix_pr": 2669,
+   "fix_commit": "a682f6f1c7f1c5e10c66ae5bef139aea37ef0c4e",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/django-rest-framework#6851",
+   "repo": "encode/django-rest-framework",
+   "pr": 6851,
+   "url": "https://github.com/encode/django-rest-framework/pull/6851",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "335054a5d36b352a58286b303b608b6bf48152f8",
+   "head": "0ebfbfdf81b71a5ba3600e6edbd666c5b732fb23",
+   "merge_commit": "0ebfbfdf81b71a5ba3600e6edbd666c5b732fb23",
+   "title": "OpenAPI: only include non-empty required property.",
+   "description": "Closes #6834",
+   "locations": [
+    {
+     "file": "rest_framework/schemas/openapi.py",
+     "lines": [
+      388
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "'required' is now omitted when empty, but the PATCH branch still does `del content['required']`, raising KeyError for serializers without required fields.",
+   "fix_pr": 6944,
+   "fix_commit": "0fd72f17ee18506c02b4c0f0e4af368e3bedac3e",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "hynek/structlog#427",
+   "repo": "hynek/structlog",
+   "pr": 427,
+   "url": "https://github.com/hynek/structlog/pull/427",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "cf8d6f05a5c683125896985c10fbf11a139085e1",
+   "head": "930ff0ff61e8e010c98c531ccbacf159572d788b",
+   "merge_commit": "930ff0ff61e8e010c98c531ccbacf159572d788b",
+   "title": "stdlib.render_to_log_kwargs: fix handling of special kwargs",
+   "description": "* stdlib.render_to_log_kwargs: fix handling of special kwargs\n\n\n\n* Add second PR#",
+   "locations": [
+    {
+     "file": "src/structlog/stdlib.py",
+     "lines": [
+      749
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "The special kwarg is spelled 'stackLevel'; logging's keyword is 'stacklevel', so a stack level passed through the event dict is never forwarded correctly.",
+   "fix_pr": 620,
+   "fix_commit": "b16e08f0c2989be813b666c62e633a70e59cfb42",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/django-rest-framework#6711",
+   "repo": "encode/django-rest-framework",
+   "pr": 6711,
+   "url": "https://github.com/encode/django-rest-framework/pull/6711",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "19ca86d8d69d37d0e953837fbba1c1934d31dc75",
+   "head": "afb678433b7dc068213e6e8a359ad1f6fff05b0d",
+   "merge_commit": "afb678433b7dc068213e6e8a359ad1f6fff05b0d",
+   "title": "Always call all throttling classes on the view when checking throttles",
+   "description": "",
+   "locations": [
+    {
+     "file": "rest_framework/views.py",
+     "lines": [
+      359
+     ]
+    }
+   ],
+   "category": "error_handling",
+   "explanation": "max(throttle_durations) raises TypeError on Python 3 when any throttle's wait() returns None (e.g. after a rate change).",
+   "fix_pr": 6837,
+   "fix_commit": "5a8736ae450c14ab1236386c5b6065b355541d5e",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/django-rest-framework#3008",
+   "repo": "encode/django-rest-framework",
+   "pr": 3008,
+   "url": "https://github.com/encode/django-rest-framework/pull/3008",
+   "kind": "bug",
+   "merge_style": "merge",
+   "base": "0c66c7cfa6df065eab89bb3b88db49012ae06d60",
+   "head": "dee5fb56479edc05cd0dcc827607696e58710eda",
+   "merge_commit": "a3d6601e094b3bde3f7eb9abbb796ac9e222171b",
+   "title": "`IPAddressField` improvements",
+   "description": "`IPAddressField` improvements",
+   "locations": [
+    {
+     "file": "rest_framework/fields.py",
+     "lines": [
+      691
+     ]
+    }
+   ],
+   "category": "error_handling",
+   "explanation": "`':' in data` raises TypeError for non-string input (e.g. an integer), producing HTTP 500 instead of a validation error.",
+   "fix_pr": 4338,
+   "fix_commit": "aa349fe76729dbea1b8becf1846ce58c70871f35",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "marshmallow-code/marshmallow#1254",
+   "repo": "marshmallow-code/marshmallow",
+   "pr": 1254,
+   "url": "https://github.com/marshmallow-code/marshmallow/pull/1254",
+   "kind": "bug",
+   "merge_style": "merge",
+   "base": "86ea54ec484b8bf28ef52afcc22aecdba5fc6574",
+   "head": "9d9eea2721060e07ae16e8d66c6931b3a281216a",
+   "merge_commit": "93c92777bff005e7a02e92d8a12c4cbdfb574888",
+   "title": "python 3 lets you raise with extra context using 'from'",
+   "description": "python 3 lets you raise with extra context using 'from'",
+   "locations": [
+    {
+     "file": "src/marshmallow/fields.py",
+     "lines": [
+      1103,
+      1108
+     ]
+    }
+   ],
+   "category": "error_handling",
+   "explanation": "`raise self.fail(...) from exc`: fail() raises the ValidationError itself, so the `from exc` clause never applies and the exception chain is lost.",
+   "fix_pr": 1301,
+   "fix_commit": "3142423fba0bfb3bf6690671ff41eef4e811ae25",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "encode/django-rest-framework#5187",
+   "repo": "encode/django-rest-framework",
+   "pr": 5187,
+   "url": "https://github.com/encode/django-rest-framework/pull/5187",
+   "kind": "bug",
+   "merge_style": "merge",
+   "base": "871ce3498380299e742cbb38ee810c4b02e4d0c0",
+   "head": "0ad017a5735a532280c8c56ad8c66f950f0b22f1",
+   "merge_commit": "9c9525b130051f6e1cf7af8d01ef5083a049a88c",
+   "title": "Fix list_route, detail_route with kwargs contains curly bracket in url_path",
+   "description": "Fix list_route, detail_route with kwargs contains curly bracket in url_path",
+   "locations": [
+    {
+     "file": "rest_framework/routers.py",
+     "lines": [
+      42
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "`if ('{' and '}') in url_path` evaluates to `'}' in url_path`, so paths containing only '{' are not escaped.",
+   "fix_pr": 6909,
+   "fix_commit": "37dcd553705421201f00fb7f6a75a6214afb9d60",
+   "label_confidence": "high",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "fastapi/fastapi#21",
+   "repo": "fastapi/fastapi",
+   "pr": 21,
+   "url": "https://github.com/fastapi/fastapi/pull/21",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "02e53fde9050b286300474b501f43675f978d388",
+   "head": "32438c85f6e5c411cdafef58af277135bfe3c7df",
+   "merge_commit": "32438c85f6e5c411cdafef58af277135bfe3c7df",
+   "title": "Using pydantic custom encoders",
+   "description": "Add support for Pydantic custom JSON encoders.",
+   "locations": [
+    {
+     "file": "fastapi/encoders.py",
+     "lines": [
+      18
+     ]
+    }
+   ],
+   "category": "error_handling",
+   "explanation": "Accesses obj.Config.json_encoders directly; models with a custom Config lacking json_encoders raise AttributeError during encoding.",
+   "fix_pr": 29,
+   "fix_commit": "9745a5d1ae86a7fefacf79bdde8e5dd2d59fa2f4",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "psf/black#5606",
+   "repo": "psf/black",
+   "pr": 5606,
+   "url": "https://github.com/psf/black/pull/5606",
+   "kind": "bug",
+   "merge_style": "squash",
+   "base": "976bbe4863e69775d05b66dc3d489e8ad8f7e72f",
+   "head": "b75b3552192915e1878592e76d2f920775a7cefe",
+   "merge_commit": "b75b3552192915e1878592e76d2f920775a7cefe",
+   "title": "Fix crash on a multi-line parenthesized assignment target",
+   "description": "",
+   "locations": [
+    {
+     "file": "src/black/linegen.py",
+     "lines": [
+      2241,
+      2242
+     ]
+    }
+   ],
+   "category": "logic",
+   "explanation": "Invisible-parentheses normalisation is now applied to parenthesized tuple targets too, which makes Black crash on multi-line parenthesized tuple assignment targets.",
+   "fix_pr": 5621,
+   "fix_commit": "05de7d12c78620b8cc8b0eafb463a8c767b8cc92",
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/httpx#3418",
+   "repo": "encode/httpx",
+   "pr": 3418,
+   "url": "https://github.com/encode/httpx/pull/3418",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "47f4a96ffaaaa07dca1614409549b5d7a6e7af49",
+   "head": "ce7e14da27abba6574be9b3ea7cd5990556a9343",
+   "merge_commit": "ce7e14da27abba6574be9b3ea7cd5990556a9343",
+   "title": "Error on verify as str.",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/httpx#3373",
+   "repo": "encode/httpx",
+   "pr": 3373,
+   "url": "https://github.com/encode/httpx/pull/3373",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "d293374b6603816420a2bb8e7f4fe5a5f09cbfcc",
+   "head": "ba2e51215e4e619540f2a24282b84ed8a738e6fd",
+   "merge_commit": "ba2e51215e4e619540f2a24282b84ed8a738e6fd",
+   "title": "Review urlescape percent-safe set, and use + behavior for form spaces.",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/starlette#2815",
+   "repo": "encode/starlette",
+   "pr": 2815,
+   "url": "https://github.com/encode/starlette/pull/2815",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "d6ace924c4b8732a54c97c198ee48a2b582f84f5",
+   "head": "cef7834e2b9eec9ec7bd1e00f9dacf7c3048c65e",
+   "merge_commit": "cef7834e2b9eec9ec7bd1e00f9dacf7c3048c65e",
+   "title": "Add `max_part_size` parameter to `MultiPartParser`",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "encode/starlette#2701",
+   "repo": "encode/starlette",
+   "pr": 2701,
+   "url": "https://github.com/encode/starlette/pull/2701",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "9d4d5a5f3b76b53acaf340f8beabbb1ae567a634",
+   "head": "d289ac7e8de469d0f26c0a210d82e1b315ad8304",
+   "merge_commit": "d289ac7e8de469d0f26c0a210d82e1b315ad8304",
+   "title": "perf: stop use `re` on `get_route_path`",
+   "description": "* perf: stop use re on get_route_path\n\n* add test",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/uvicorn#2636",
+   "repo": "encode/uvicorn",
+   "pr": 2636,
+   "url": "https://github.com/encode/uvicorn/pull/2636",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "66b9b58ad90112d54e7e3c4160c837ec72de51da",
+   "head": "fa3d9d27dbe7ecbc68e0992309d0ba49ead5640b",
+   "merge_commit": "fa3d9d27dbe7ecbc68e0992309d0ba49ead5640b",
+   "title": "Apply `get_client_addr` formatting to WebSocket logging",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/uvicorn#1976",
+   "repo": "encode/uvicorn",
+   "pr": 1976,
+   "url": "https://github.com/encode/uvicorn/pull/1976",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "35fedeeb61c0d916061bd2ddd4e54b586ade8f65",
+   "head": "12c9ee389825441058beab38c8f89aada73d0450",
+   "merge_commit": "12c9ee389825441058beab38c8f89aada73d0450",
+   "title": "Allow `ConfigParser` or a `io.IO[Any]` on `log_config`",
+   "description": "* Enabled to pass log_config as ConfigParser instance or a file object\n\n* Rebase correctly\n\n---------",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "python-attrs/attrs#1320",
+   "repo": "python-attrs/attrs",
+   "pr": 1320,
+   "url": "https://github.com/python-attrs/attrs/pull/1320",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "09161fc9181bf94aa3bbc5509c663d736a9553dc",
+   "head": "fd7538f0e23a49ec34b636484de2d1b4b690c7fb",
+   "merge_commit": "fd7538f0e23a49ec34b636484de2d1b4b690c7fb",
+   "title": "validators.in_ now transforms certain unhashable options to tuples",
+   "description": "* validators.in_ now transforms certain unhashable options to tuples\n\nFixes #1295\n\n* Add news fragment\n\n* type",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "python-attrs/attrs#1303",
+   "repo": "python-attrs/attrs",
+   "pr": 1303,
+   "url": "https://github.com/python-attrs/attrs/pull/1303",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "37ac3ef0888bbd9235d17cbc6d284856f5276b44",
+   "head": "7c9b31ea7b5565f2ef4a582999dfa6afd7e0f16b",
+   "merge_commit": "7c9b31ea7b5565f2ef4a582999dfa6afd7e0f16b",
+   "title": "Add `attrs.validators.or_` validator",
+   "description": "* Implement attrs.validators.or_ validator\n\n* Add tests/test_validators.py::TestOr test cases\n\n* Add test for _OrValidator.__repr__ method\n\n* Add description of attrs.validators.or_ to docs/api.rst\n\n* Add changelog entry\n\n* Swap double quotes for single because doctests don't like it\n\n* Rename changelog fragment pointing to incorrect number\n\n* Silence ruff linter warnings\n\nAlthough good warning in general, in this particular code, they\ndo not fit here.\n\n* BLE001 Do not catch blind exception: `Exception`\n    `validators` usually raise `ValueError` upon their violation.\n    However, it's not the only `Exception` they can raise - cf.\n    `attrs.validators.not_` - therefore, it is desirable to catch\n    them all!\n* PERF203 `try`-`except` within a loop incurs performance overhead\n    Fair point, but the loop is written in a way to short-circuit,\n    ie. it will finish when a first validator is satisfied.\n* S112 `try`-`except`-`continue` detected, consider logging the exception\n    Not applicable here, we care only if **all** validators raise\n    an exception, which is already accomodated for after the `for`\n    loop.\n\n* Apply suggestions from code review\n\n\n\n* Rework example of or_ validator in api/docs.rst\n\n* Update docs/api.rst\n\n---------",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "urllib3/urllib3#3572",
+   "repo": "urllib3/urllib3",
+   "pr": 3572,
+   "url": "https://github.com/urllib3/urllib3/pull/3572",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "f8a0c4360ad67aefd79317279ee90c72d5d18697",
+   "head": "e29db82a6df5f9a9acbb6997899f93bda79bb61e",
+   "merge_commit": "e29db82a6df5f9a9acbb6997899f93bda79bb61e",
+   "title": "Update exceptions to have more of their attributes pickled",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "urllib3/urllib3#3459",
+   "repo": "urllib3/urllib3",
+   "pr": 3459,
+   "url": "https://github.com/urllib3/urllib3/pull/3459",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "97edbfa47fa238fcbeac0b81f14a84d470cd1681",
+   "head": "7783dbd8e1f17e4fa32f65e49ff09fb0aa31000d",
+   "merge_commit": "7783dbd8e1f17e4fa32f65e49ff09fb0aa31000d",
+   "title": "Add `proxy_is_tunneling` to `HTTPConnection` and `HTTPSConnection`",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "encode/django-rest-framework#9338",
+   "repo": "encode/django-rest-framework",
+   "pr": 9338,
+   "url": "https://github.com/encode/django-rest-framework/pull/9338",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "400b4c54419c5c88542ddd0b97219ad4fa8ee29a",
+   "head": "eb361d289deb4bc99ad2ebab9c5f50a92de40339",
+   "merge_commit": "eb361d289deb4bc99ad2ebab9c5f50a92de40339",
+   "title": "SearchFilter.get_search_terms returns list.",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "encode/django-rest-framework#8925",
+   "repo": "encode/django-rest-framework",
+   "pr": 8925,
+   "url": "https://github.com/encode/django-rest-framework/pull/8925",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "b1cec517ff33d633d3ebcf5794a5f0f0583fabe6",
+   "head": "0d6ef034d2eed788f4fe6f9721148bf3874802ec",
+   "merge_commit": "0d6ef034d2eed788f4fe6f9721148bf3874802ec",
+   "title": "Implement `__eq__` for validators",
+   "description": "* Implement equality operator and add test coverage\n\n* Add documentation on implementation",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "jd/tenacity#342",
+   "repo": "jd/tenacity",
+   "pr": 342,
+   "url": "https://github.com/jd/tenacity/pull/342",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "f6465c082fc153ec389b281aabc323f3c2d0ced9",
+   "head": "18d05a6f049ea734cc6da02de6e3f9ecaffbc877",
+   "merge_commit": "18d05a6f049ea734cc6da02de6e3f9ecaffbc877",
+   "title": "Support `datetime.timedelta` as a valid wait unit type",
+   "description": "* Support `datetime.timedelta` as a valid wait unit type\n\n\n\n* Add datetime.timedelta support tests",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "hynek/structlog#689",
+   "repo": "hynek/structlog",
+   "pr": 689,
+   "url": "https://github.com/hynek/structlog/pull/689",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "8688c323641f2d241f31ad5705560f55f57a5e65",
+   "head": "e97b83935e143d796c1ade553a609511239d5c36",
+   "merge_commit": "e97b83935e143d796c1ade553a609511239d5c36",
+   "title": "native loggers: add is_enabled_for & get_effective_level",
+   "description": "* native loggers: add is_enabled_for & get_effective_level\n\nfixes #685\n\n* add PR#",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "hynek/structlog#628",
+   "repo": "hynek/structlog",
+   "pr": 628,
+   "url": "https://github.com/hynek/structlog/pull/628",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "6090ff665400201f2bfca0f72d5f3ae6e108c9a9",
+   "head": "e28bbfed55ee5ce5cbd777ea98b0e5287700fa00",
+   "merge_commit": "e28bbfed55ee5ce5cbd777ea98b0e5287700fa00",
+   "title": "Map method name in capture_logs as well",
+   "description": "* Map method name in capture_logs as well\n\n* Added docstring\n\n* Updated changelog\n\n* [pre-commit.ci] auto fixes from pre-commit.com hooks\n\nfor more information, see https://pre-commit.ci\n\n* Add test case\n\n* Fix changelog\n\n* Fixes\n\n* Transplant comments\n\n---------",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "marshmallow-code/marshmallow#2111",
+   "repo": "marshmallow-code/marshmallow",
+   "pr": 2111,
+   "url": "https://github.com/marshmallow-code/marshmallow/pull/2111",
+   "kind": "clean",
+   "merge_style": "merge",
+   "base": "cd0f8dde69b31f0c098cd2ccd17114d2add1dd7d",
+   "head": "90e57396202876cceeeae12d0d4c1ad931b46a82",
+   "merge_commit": "12ce29cd2d31b3bdcf7e024e9e862210fe55e75c",
+   "title": "Minor DateTime field logic refactor",
+   "description": "Minor DateTime field logic refactor",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "arrow-py/arrow#1048",
+   "repo": "arrow-py/arrow",
+   "pr": 1048,
+   "url": "https://github.com/arrow-py/arrow/pull/1048",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "4d1aa4f9dfeaa377d5cdfc9ca52a2a473d7e6f6d",
+   "head": "f7a3aa3225eb646fec9156e8e39dc33750f2a227",
+   "merge_commit": "f7a3aa3225eb646fec9156e8e39dc33750f2a227",
+   "title": "Add quarter granularity",
+   "description": "* Add quarter granularity\n\n* rebase and fix\n\n* add more cases for quarters",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "fastapi/fastapi#12099",
+   "repo": "fastapi/fastapi",
+   "pr": 12099,
+   "url": "https://github.com/fastapi/fastapi/pull/12099",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "75c4e7fc44fda0c63d5627af65cb0ba7919fd334",
+   "head": "08547e1d571df8e8cf71d8b15a767acbc38aea62",
+   "merge_commit": "08547e1d571df8e8cf71d8b15a767acbc38aea62",
+   "title": "\u267b\ufe0f Refactor and simplify internal `analyze_param()` to structure data with dataclasses instead of tuple",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "psf/black#4189",
+   "repo": "psf/black",
+   "pr": 4189,
+   "url": "https://github.com/psf/black/pull/4189",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "0b4364b7e38356428565fceb706a76ebf9a373e5",
+   "head": "d919746fae2ba47442fc33699a5569fa04db305d",
+   "merge_commit": "d919746fae2ba47442fc33699a5569fa04db305d",
+   "title": "Swallow warnings when performing AST checks",
+   "description": "Fixes #4188",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "psf/black#3877",
+   "repo": "psf/black",
+   "pr": 3877,
+   "url": "https://github.com/psf/black/pull/3877",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "f7917453c99f8183ffd0397affcccb2c37594771",
+   "head": "751583a1dfc691423d96d7711a4c8d9cfe3ee9c8",
+   "merge_commit": "751583a1dfc691423d96d7711a4c8d9cfe3ee9c8",
+   "title": "Pickle raw tuples in FileData cache",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "more-itertools/more-itertools#988",
+   "repo": "more-itertools/more-itertools",
+   "pr": 988,
+   "url": "https://github.com/more-itertools/more-itertools/pull/988",
+   "kind": "clean",
+   "merge_style": "merge",
+   "base": "e922b86d1629b38610e2db6748574be543c34115",
+   "head": "9448aa196aa5d6a059111598fda39c451e382619",
+   "merge_commit": "54776467f1d7bd8c39c6fb2584ccd5ea71ec9913",
+   "title": "Issue 986: argmin and argmax",
+   "description": "Issue 986: argmin and argmax",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "Textualize/rich#3332",
+   "repo": "Textualize/rich",
+   "pr": 3332,
+   "url": "https://github.com/Textualize/rich/pull/3332",
+   "kind": "clean",
+   "merge_style": "merge",
+   "base": "b0661de34bab35af9b4b1d3ba8e28b186b225e84",
+   "head": "2954fccfd91b54c3e160fdaa06178b78f0b38271",
+   "merge_commit": "1e48fb6a18dc0cde129552eafc48d55917da2912",
+   "title": "Add new column object: IterationSpeedColumn",
+   "description": "Add new column object: IterationSpeedColumn",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "Textualize/rich#2678",
+   "repo": "Textualize/rich",
+   "pr": 2678,
+   "url": "https://github.com/Textualize/rich/pull/2678",
+   "kind": "clean",
+   "merge_style": "merge",
+   "base": "5baaf5088e8e7cf255fc87ec98c4416be6b0b5b7",
+   "head": "6925187ef5c7dd33cee8009c8e356e5e6df872b8",
+   "merge_commit": "9c0f164f8bbb8811f6e3ef8a69ac77c5e4464f36",
+   "title": "robust handling of fileno",
+   "description": "robust handling of fileno",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "pallets/click#2818",
+   "repo": "pallets/click",
+   "pr": 2818,
+   "url": "https://github.com/pallets/click/pull/2818",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "5961d31fb566f089ad468a5b26a32f1ebfa7f63e",
+   "head": "88328fc8743d43566081d9f17acad5f5552f5a87",
+   "merge_commit": "88328fc8743d43566081d9f17acad5f5552f5a87",
+   "title": "Add CliRunner default `catch_exceptions` parameter",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "pallets/click#2788",
+   "repo": "pallets/click",
+   "pr": 2788,
+   "url": "https://github.com/pallets/click/pull/2788",
+   "kind": "clean",
+   "merge_style": "squash",
+   "base": "380008389b32ca2b7de7c73f670a9eee1562004e",
+   "head": "1787497713fa389435ed732c9b26274c3cdc458d",
+   "merge_commit": "1787497713fa389435ed732c9b26274c3cdc458d",
+   "title": "Added functionality to set flag_value correctly when using envvar",
+   "description": "",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "pallets/werkzeug#2413",
+   "repo": "pallets/werkzeug",
+   "pr": 2413,
+   "url": "https://github.com/pallets/werkzeug/pull/2413",
+   "kind": "clean",
+   "merge_style": "merge",
+   "base": "f488ea16cd2f9b81cf4602c257e7963421b40156",
+   "head": "62fac4bbb6cee42d4858fe3ef40e82f366b354ca",
+   "merge_commit": "8fe8bb0cb3c2db80c02b978d899360b6abb53a06",
+   "title": "`any` converter validates the value to `url_for`",
+   "description": "`any` converter validates the value to `url_for`",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "pallets/flask#5049",
+   "repo": "pallets/flask",
+   "pr": 5049,
+   "url": "https://github.com/pallets/flask/pull/5049",
+   "kind": "clean",
+   "merge_style": "merge",
+   "base": "a05c0c6b7232aac38899234a6c4f071f9005a502",
+   "head": "8239765a4410d13d489e299a99e4a4c6951e190b",
+   "merge_commit": "59f81950fe4fb059ad58b8b8c171831ae5214460",
+   "title": "support async signal subscribers",
+   "description": "support async signal subscribers",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "dev"
+  },
+  {
+   "id": "pallets/flask#4672",
+   "repo": "pallets/flask",
+   "pr": 4672,
+   "url": "https://github.com/pallets/flask/pull/4672",
+   "kind": "clean",
+   "merge_style": "merge",
+   "base": "1626aff602e3316642e69927333041370095c321",
+   "head": "60b845ebabeb77e401186f4b83de21d3f9c6a9d7",
+   "merge_commit": "559a8458c4187b3cc12b1ea5a92a393c7fbdc765",
+   "title": "Allow to return list as JSON",
+   "description": "Allow to return list as JSON",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "pallets/jinja#1465",
+   "repo": "pallets/jinja",
+   "pr": 1465,
+   "url": "https://github.com/pallets/jinja/pull/1465",
+   "kind": "clean",
+   "merge_style": "merge",
+   "base": "20eb7f5e33120f1717b78bdf85540ab75631187a",
+   "head": "e690f7c5962aea8de43cd09689dcca12bcf29014",
+   "merge_commit": "a12ad40d56302c90ccb72471ff34ad320c070ed0",
+   "title": "Add case_sensitive parameter to groupby() filter",
+   "description": "Add case_sensitive parameter to groupby() filter",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  },
+  {
+   "id": "pallets/jinja#1564",
+   "repo": "pallets/jinja",
+   "pr": 1564,
+   "url": "https://github.com/pallets/jinja/pull/1564",
+   "kind": "clean",
+   "merge_style": "merge",
+   "base": "d5b8f668f392710f80c3c62ad8b70ea7a8bbd44b",
+   "head": "1c036cac2fe61486e3bb1cc27474bf3e09ee0cd4",
+   "merge_commit": "a819eb37bd182a4e668ab2299f303630df0d7973",
+   "title": "Added items filter",
+   "description": "Added items filter",
+   "locations": [],
+   "category": null,
+   "explanation": "",
+   "fix_pr": null,
+   "fix_commit": null,
+   "label_confidence": "medium",
+   "needs_human_review": false,
+   "split": "heldout"
+  }
+ ]
+}

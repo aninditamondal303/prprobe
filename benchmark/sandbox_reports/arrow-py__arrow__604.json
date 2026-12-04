@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "head_sha": "074dddf566093d6e10c97c00154aec3a4fd464ef",
+  "base_sha": "eadd97b750f691b1f1870eb73a907d2f17d18a8e",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "clean",
+      "summary": "0 issue(s) in 2 changed file(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 9.53576000006251,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 188.0292040000313,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

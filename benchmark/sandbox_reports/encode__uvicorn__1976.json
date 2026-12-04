@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "head_sha": "12c9ee389825441058beab38c8f89aada73d0450",
+  "base_sha": "35fedeeb61c0d916061bd2ddd4e54b586ade8f65",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "1 issue(s) in 3 changed file(s)",
+      "items": [
+        {
+          "path": "uvicorn/config.py",
+          "line": 457,
+          "code": "B004",
+          "message": "Using `hasattr(x, \"__call__\")` to test if x is callable is unreliable. Use `callable(x)` for consistent results.",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 9.172992999992857,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 203.37366200010365,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

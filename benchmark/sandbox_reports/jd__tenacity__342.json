@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "head_sha": "18d05a6f049ea734cc6da02de6e3f9ecaffbc877",
+  "base_sha": "f6465c082fc153ec389b281aabc323f3c2d0ced9",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "3 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "tests/test_tenacity.py",
+          "line": 313,
+          "code": "B007",
+          "message": "Loop control variable `i` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_tenacity.py",
+          "line": 321,
+          "code": "B007",
+          "message": "Loop control variable `i` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_tenacity.py",
+          "line": 329,
+          "code": "B007",
+          "message": "Loop control variable `i` not used within loop body",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 11.513687999922695,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 159.84413199998926,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

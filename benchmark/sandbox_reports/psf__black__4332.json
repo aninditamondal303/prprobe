@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "head_sha": "e4aaa8a9947d951eb1e69979c3c58e197adbe40f",
+  "base_sha": "ba88fc372eaed34abb33ea02d6860b185388d928",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "14 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "src/blib2to3/pgen2/tokenize.py",
+          "line": 414,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "src/blib2to3/pgen2/tokenize.py",
+          "line": 550,
+          "code": "B011",
+          "message": "Do not `assert False` (`python -O` removes these calls), raise `AssertionError()`",
+          "severity": ""
+        },
+        {
+          "path": "src/blib2to3/pgen2/tokenize.py",
+          "line": 616,
+          "code": "F821",
+          "message": "Undefined name `strstart`",
+          "severity": ""
+        },
+        {
+          "path": "src/blib2to3/pgen2/tokenize.py",
+          "line": 622,
+          "code": "F821",
+          "message": "Undefined name `strstart`",
+          "severity": ""
+        },
+        {
+          "path": "src/blib2to3/pgen2/tokenize.py",
+          "line": 690,
+          "code": "F821",
+          "message": "Undefined name `strstart`",
+          "severity": ""
+        },
+        {
+          "path": "src/blib2to3/pgen2/tokenize.py",
+          "line": 836,
+          "code": "F821",
+          "message": "Undefined name `formatspec_start`",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/pep_701.py",
+          "line": 78,
+          "code": "invalid-syntax",
+          "message": "f-string: newlines are not allowed in format specifiers when using single quotes",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/pep_701.py",
+          "line": 78,
+          "code": "invalid-syntax",
+          "message": "f-string: expecting `}`",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/pep_701.py",
+          "line": 79,
+          "code": "invalid-syntax",
+          "message": "Expected a statement",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/pep_701.py",
+          "line": 79,
+          "code": "invalid-syntax",
+          "message": "missing closing quote in string literal",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/pep_701.py",
+          "line": 206,
+          "code": "invalid-syntax",
+          "message": "f-string: newlines are not allowed in format specifiers when using single quotes",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/pep_701.py",
+          "line": 206,
+          "code": "invalid-syntax",
+          "message": "f-string: expecting `}`",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/pep_701.py",
+          "line": 207,
+          "code": "invalid-syntax",
+          "message": "Expected a statement",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/pep_701.py",
+          "line": 207,
+          "code": "invalid-syntax",
+          "message": "missing closing quote in string literal",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 11.462630999858447,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 200.95764400002736,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

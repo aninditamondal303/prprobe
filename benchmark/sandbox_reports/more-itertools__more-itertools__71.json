@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "head_sha": "02699f292609b97f7fe1ec951bea0f9989d00427",
+  "base_sha": "fd184ea8a8ec675e6c7a58af41870876f302cf24",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "37 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "more_itertools/more.py",
+          "line": 68,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 12,
+          "code": "F403",
+          "message": "`from more_itertools import *` used; unable to detect undefined names",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 23,
+          "code": "F405",
+          "message": "`collate` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 31,
+          "code": "F405",
+          "message": "`collate` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 35,
+          "code": "F405",
+          "message": "`collate` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 39,
+          "code": "F405",
+          "message": "`collate` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 46,
+          "code": "F405",
+          "message": "`collate` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 54,
+          "code": "F405",
+          "message": "`chunked` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 61,
+          "code": "F405",
+          "message": "`chunked` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 71,
+          "code": "F405",
+          "message": "`first` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 75,
+          "code": "F405",
+          "message": "`first` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 79,
+          "code": "F405",
+          "message": "`first` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 83,
+          "code": "F405",
+          "message": "`first` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 93,
+          "code": "F405",
+          "message": "`peekable` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 101,
+          "code": "F405",
+          "message": "`peekable` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 103,
+          "code": "F405",
+          "message": "`peekable` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 111,
+          "code": "F405",
+          "message": "`peekable` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 120,
+          "code": "F405",
+          "message": "`peekable` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 146,
+          "code": "F405",
+          "message": "`peekable` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 178,
+          "code": "F405",
+          "message": "`consumer` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 181,
+          "code": "F841",
+          "message": "Local variable `x` is assigned to but never used",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 193,
+          "code": "F405",
+          "message": "`distinct_permutations` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 200,
+          "code": "F405",
+          "message": "`ilen` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 206,
+          "code": "F405",
+          "message": "`with_iter` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 222,
+          "code": "F405",
+          "message": "`one` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 230,
+          "code": "F405",
+          "message": "`intersperse` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 243,
+          "code": "F405",
+          "message": "`intersperse` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 247,
+          "code": "F405",
+          "message": "`intersperse` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 251,
+          "code": "F405",
+          "message": "`intersperse` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 264,
+          "code": "F405",
+          "message": "`unique_to_each` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 270,
+          "code": "F405",
+          "message": "`unique_to_each` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 276,
+          "code": "F405",
+          "message": "`unique_to_each` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 283,
+          "code": "F405",
+          "message": "`windowed` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 292,
+          "code": "F405",
+          "message": "`windowed` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 301,
+          "code": "F405",
+          "message": "`windowed` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 307,
+          "code": "F405",
+          "message": "`windowed` may be undefined, or defined from star imports",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/tests/test_more.py",
+          "line": 314,
+          "code": "F405",
+          "message": "`windowed` may be undefined, or defined from star imports",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 8.807953000086854,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 162.51049099992088,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

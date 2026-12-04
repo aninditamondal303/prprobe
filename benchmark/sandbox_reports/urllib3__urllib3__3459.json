@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "head_sha": "7783dbd8e1f17e4fa32f65e49ff09fb0aa31000d",
+  "base_sha": "97edbfa47fa238fcbeac0b81f14a84d470cd1681",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "1 issue(s) in 1 changed file(s)",
+      "items": [
+        {
+          "path": "src/urllib3/connection.py",
+          "line": 726,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 9.302850000040053,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 196.1201470001015,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

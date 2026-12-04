@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "head_sha": "0ad017a5735a532280c8c56ad8c66f950f0b22f1",
+  "base_sha": "871ce3498380299e742cbb38ee810c4b02e4d0c0",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "3 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "rest_framework/routers.py",
+          "line": 333,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/routers.py",
+          "line": 373,
+          "code": "B007",
+          "message": "Loop control variable `viewset` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_routers.py",
+          "line": 334,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 12.716676999843912,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 221.51759300004414,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

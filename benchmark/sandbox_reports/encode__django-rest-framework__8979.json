@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "head_sha": "e2a4559c03247f69e85b2e0e7ede4e8b6201adc2",
+  "base_sha": "d252d22343b9c9688db77b59aa72dabd540bd252",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "13 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 454,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 652,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1015,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1077,
+          "code": "B009",
+          "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1461,
+          "code": "B009",
+          "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1480,
+          "code": "B007",
+          "message": "Loop control variable `queryset` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1530,
+          "code": "B009",
+          "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_serializer.py",
+          "line": 108,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_serializer.py",
+          "line": 276,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_serializer.py",
+          "line": 281,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_serializer.py",
+          "line": 286,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_serializer.py",
+          "line": 427,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_serializer.py",
+          "line": 634,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 11.510780999969938,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 270.20249700012755,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "head_sha": "2954fccfd91b54c3e160fdaa06178b78f0b38271",
+  "base_sha": "b0661de34bab35af9b4b1d3ba8e28b186b225e84",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "6 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "rich/progress.py",
+          "line": 1283,
+          "code": "F541",
+          "message": "f-string without any placeholders",
+          "severity": ""
+        },
+        {
+          "path": "rich/progress.py",
+          "line": 1366,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_progress.py",
+          "line": 198,
+          "code": "F841",
+          "message": "Local variable `task1` is assigned to but never used",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_progress.py",
+          "line": 201,
+          "code": "F841",
+          "message": "Local variable `task3` is assigned to but never used",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_progress.py",
+          "line": 371,
+          "code": "B007",
+          "message": "Loop control variable `n` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_progress.py",
+          "line": 579,
+          "code": "F841",
+          "message": "Local variable `progress` is assigned to but never used",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 11.442086999977619,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 237.15977699998803,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

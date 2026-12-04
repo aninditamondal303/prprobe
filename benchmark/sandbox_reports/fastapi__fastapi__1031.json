@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "head_sha": "e26f94018c1a0c2be1c683247749edac2f607951",
+  "base_sha": "1ce67887b942cb87e3914f70e7407784be139a1e",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "16 issue(s) in 1 changed file(s)",
+      "items": [
+        {
+          "path": "fastapi/routing.py",
+          "line": 46,
+          "code": "F401",
+          "message": "`pydantic.Schema` imported but unused",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 55,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 112,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 236,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 313,
+          "code": "F541",
+          "message": "f-string without any placeholders",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 374,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 431,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 503,
+          "code": "B009",
+          "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 571,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 622,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 673,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 724,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 775,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 826,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 877,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/routing.py",
+          "line": 928,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 9.728885999948034,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 186.5079589999823,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

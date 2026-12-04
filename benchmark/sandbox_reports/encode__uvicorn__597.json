@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "head_sha": "ae0fd316f03dbef926e40216024dfb934417d48d",
+  "base_sha": "779fcf7547e14a49259063ca05be919453883a60",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "3 issue(s) in 7 changed file(s)",
+      "items": [
+        {
+          "path": "uvicorn/config.py",
+          "line": 9,
+          "code": "F401",
+          "message": "`typing.List` imported but unused",
+          "severity": ""
+        },
+        {
+          "path": "uvicorn/config.py",
+          "line": 9,
+          "code": "F401",
+          "message": "`typing.Tuple` imported but unused",
+          "severity": ""
+        },
+        {
+          "path": "uvicorn/config.py",
+          "line": 289,
+          "code": "B004",
+          "message": "Using `hasattr(x, \"__call__\")` to test if x is callable is unreliable. Use `callable(x)` for consistent results.",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 13.946832999863545,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 328.765224000108,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

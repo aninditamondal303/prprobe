@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "head_sha": "b75b3552192915e1878592e76d2f920775a7cefe",
+  "base_sha": "976bbe4863e69775d05b66dc3d489e8ad8f7e72f",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "5 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "tests/data/cases/remove_parens_from_lhs.py",
+          "line": 22,
+          "code": "F821",
+          "message": "Undefined name `np`",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/remove_parens_from_lhs.py",
+          "line": 22,
+          "code": "F821",
+          "message": "Undefined name `np`",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/remove_parens_from_lhs.py",
+          "line": 55,
+          "code": "F811",
+          "message": "Redefinition of unused `restore_region` from line 21: `restore_region` redefined here",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/remove_parens_from_lhs.py",
+          "line": 56,
+          "code": "F821",
+          "message": "Undefined name `np`",
+          "severity": ""
+        },
+        {
+          "path": "tests/data/cases/remove_parens_from_lhs.py",
+          "line": 56,
+          "code": "F821",
+          "message": "Undefined name `np`",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 11.111003999985769,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 278.72759999991104,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

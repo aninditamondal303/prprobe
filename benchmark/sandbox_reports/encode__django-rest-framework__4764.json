@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "head_sha": "11fd3bf1085e51f1b753953a495a6ba8aa1b5421",
+  "base_sha": "8579683170b5588d7869a5ec3537341b6066aadc",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "10 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 437,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 596,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 923,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 975,
+          "code": "B009",
+          "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1306,
+          "code": "B009",
+          "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        },
+        {
+          "path": "rest_framework/serializers.py",
+          "line": 1376,
+          "code": "B009",
+          "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_serializer.py",
+          "line": 98,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_serializer.py",
+          "line": 263,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_serializer.py",
+          "line": 331,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_serializer.py",
+          "line": 347,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 9.969479000119463,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 208.7267619999693,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

@@ -1,0 +1,67 @@
+# Runs the benchmark / ablations with a real LLM. Manual trigger only (spends API quota).
+# Historical repositories are cloned and READ as data; their code is never installed or executed
+# (static analyser reports are precomputed in benchmark/sandbox_reports/).
+name: Benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      configs:
+        description: "Comma-separated ablations: diff_only,context,tools,full"
+        default: "diff_only,context,tools,full"
+      split:
+        description: "dev | heldout | all"
+        default: "heldout"
+      limit:
+        description: "Max examples (blank = all)"
+        default: ""
+      model:
+        description: "Model id"
+        default: "gemini-3.5-flash-lite"
+      pause:
+        description: "Seconds to pause between reviews (free-tier pacing)"
+        default: "4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -e .
+      - name: Run (resumable; stops cleanly on rate limits)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PRPROBE_PROVIDER: gemini
+          PRPROBE_MODEL: ${{ inputs.model }}
+          CONFIGS: ${{ inputs.configs }}
+          SPLIT: ${{ inputs.split }}
+          LIMIT: ${{ inputs.limit }}
+          PAUSE: ${{ inputs.pause }}
+        run: |
+          LIMIT_ARG=()
+          if [ -n "$LIMIT" ]; then LIMIT_ARG=(--limit "$LIMIT"); fi
+          python benchmark/run_eval.py review --split "$SPLIT" --configs "$CONFIGS" \
+            --results benchmark/results/runs.jsonl --pause "$PAUSE" "${LIMIT_ARG[@]}"
+          python benchmark/run_eval.py score --split "$SPLIT" --configs "$CONFIGS" \
+            --results benchmark/results/runs.jsonl | tee benchmark/results/scores.json
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: benchmark-results
+          path: benchmark/results/
+          if-no-files-found: warn

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "head_sha": "32438c85f6e5c411cdafef58af277135bfe3c7df",
+  "base_sha": "02e53fde9050b286300474b501f43675f978d388",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "3 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "fastapi/encoders.py",
+          "line": 12,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/encoders.py",
+          "line": 15,
+          "code": "B006",
+          "message": "Do not use mutable data structures for argument defaults",
+          "severity": ""
+        },
+        {
+          "path": "fastapi/encoders.py",
+          "line": 78,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 8.195296999929269,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 153.310632000057,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

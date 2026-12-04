@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "head_sha": "751583a1dfc691423d96d7711a4c8d9cfe3ee9c8",
+  "base_sha": "f7917453c99f8183ffd0397affcccb2c37594771",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "clean",
+      "summary": "0 issue(s) in 1 changed file(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 9.44623300006242,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "findings",
+      "summary": "1 medium+ issue(s)",
+      "items": [
+        {
+          "path": "./src/black/cache.py",
+          "line": 70,
+          "code": "B301",
+          "message": "Pickle and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue.",
+          "severity": "medium"
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 193.15455099990686,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

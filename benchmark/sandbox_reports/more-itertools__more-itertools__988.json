@@ -1,0 +1,356 @@
+{
+  "version": 1,
+  "head_sha": "9448aa196aa5d6a059111598fda39c451e382619",
+  "base_sha": "e922b86d1629b38610e2db6748574be543c34115",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "41 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "more_itertools/more.py",
+          "line": 279,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 690,
+          "code": "B007",
+          "message": "Loop control variable `item` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 1208,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 1255,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 1282,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 1812,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 1849,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 1860,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 1978,
+          "code": "B904",
+          "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 2125,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 2493,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 2634,
+          "code": "B007",
+          "message": "Loop control variable `index` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 2669,
+          "code": "B007",
+          "message": "Loop control variable `index` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 2759,
+          "code": "B007",
+          "message": "Loop control variable `k` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 3344,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 3737,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 3748,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 4125,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 4397,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 4538,
+          "code": "B007",
+          "message": "Loop control variable `i` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "more_itertools/more.py",
+          "line": 4538,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 539,
+          "code": "B007",
+          "message": "Loop control variable `i` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 1160,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 1367,
+          "code": "B023",
+          "message": "Function definition does not bind loop variable `separator`",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 2075,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 2078,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 2085,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 2445,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 2446,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 2488,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 2521,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 2614,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 3744,
+          "code": "B007",
+          "message": "Loop control variable `it` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 3752,
+          "code": "B007",
+          "message": "Loop control variable `it` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 4542,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 4548,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 4559,
+          "code": "B018",
+          "message": "Found useless expression. Either assign it to a variable or remove it.",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 4976,
+          "code": "B023",
+          "message": "Function definition does not bind loop variable `n`",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 4976,
+          "code": "B023",
+          "message": "Function definition does not bind loop variable `k`",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 4976,
+          "code": "B023",
+          "message": "Function definition does not bind loop variable `n`",
+          "severity": ""
+        },
+        {
+          "path": "tests/test_more.py",
+          "line": 4976,
+          "code": "B023",
+          "message": "Function definition does not bind loop variable `n`",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 25.94496100005017,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 313.9446749999024,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "head_sha": "fe961dd22ca69741831d1beb5eac5de0da7d8878",
+  "base_sha": "7a783d3b0e381acd81079aa73058fa1394447ce4",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "2 issue(s) in 2 changed file(s)",
+      "items": [
+        {
+          "path": "starlette/routing.py",
+          "line": 542,
+          "code": "B007",
+          "message": "Loop control variable `item` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "starlette/routing.py",
+          "line": 548,
+          "code": "B007",
+          "message": "Loop control variable `item` not used within loop body",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 8.988557999828117,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 186.61812899995311,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

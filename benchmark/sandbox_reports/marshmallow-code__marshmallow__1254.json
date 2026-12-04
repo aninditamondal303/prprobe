@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "head_sha": "9d9eea2721060e07ae16e8d66c6931b3a281216a",
+  "base_sha": "86ea54ec484b8bf28ef52afcc22aecdba5fc6574",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "14 issue(s) in 4 changed file(s)",
+      "items": [
+        {
+          "path": "src/marshmallow/fields.py",
+          "line": 678,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/fields.py",
+          "line": 690,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/fields.py",
+          "line": 967,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `1` and `True` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/fields.py",
+          "line": 986,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `0` and `0.0` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/fields.py",
+          "line": 987,
+          "code": "B033",
+          "message": "Sets should not contain duplicate items, but `0.0` and `False` has the same value",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/schema.py",
+          "line": 108,
+          "code": "B009",
+          "message": "Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/schema.py",
+          "line": 208,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/schema.py",
+          "line": 502,
+          "code": "B023",
+          "message": "Function definition does not bind loop variable `field_obj`",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/schema.py",
+          "line": 502,
+          "code": "B023",
+          "message": "Function definition does not bind loop variable `attr_name`",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/schema.py",
+          "line": 680,
+          "code": "B023",
+          "message": "Function definition does not bind loop variable `field_obj`",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/schema.py",
+          "line": 681,
+          "code": "B023",
+          "message": "Function definition does not bind loop variable `field_name`",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/schema.py",
+          "line": 681,
+          "code": "B023",
+          "message": "Function definition does not bind loop variable `d_kwargs`",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/schema.py",
+          "line": 1138,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "src/marshmallow/schema.py",
+          "line": 1182,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 10.822258999951373,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 291.45376699989356,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

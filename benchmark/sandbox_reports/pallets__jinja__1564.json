@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "head_sha": "1c036cac2fe61486e3bb1cc27474bf3e09ee0cd4",
+  "base_sha": "d5b8f668f392710f80c3c62ad8b70ea7a8bbd44b",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "clean",
+      "summary": "0 issue(s) in 2 changed file(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 11.205067999981111,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "findings",
+      "summary": "6 medium+ issue(s)",
+      "items": [
+        {
+          "path": "./src/jinja2/filters.py",
+          "line": 287,
+          "code": "B704",
+          "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+          "severity": "medium"
+        },
+        {
+          "path": "./src/jinja2/filters.py",
+          "line": 779,
+          "code": "B704",
+          "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+          "severity": "medium"
+        },
+        {
+          "path": "./src/jinja2/filters.py",
+          "line": 810,
+          "code": "B704",
+          "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+          "severity": "medium"
+        },
+        {
+          "path": "./src/jinja2/filters.py",
+          "line": 811,
+          "code": "B704",
+          "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+          "severity": "medium"
+        },
+        {
+          "path": "./src/jinja2/filters.py",
+          "line": 1015,
+          "code": "B704",
+          "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+          "severity": "medium"
+        },
+        {
+          "path": "./src/jinja2/filters.py",
+          "line": 1298,
+          "code": "B704",
+          "message": "Potential XSS with ``markupsafe.Markup`` detected. Do not use ``Markup`` on untrusted data.",
+          "severity": "medium"
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 295.56346499998654,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

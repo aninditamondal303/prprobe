@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "head_sha": "8239765a4410d13d489e299a99e4a4c6951e190b",
+  "base_sha": "a05c0c6b7232aac38899234a6c4f071f9005a502",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "3 issue(s) in 4 changed file(s)",
+      "items": [
+        {
+          "path": "src/flask/app.py",
+          "line": 1359,
+          "code": "PLE0704",
+          "message": "Bare `raise` statement is not inside an exception handler",
+          "severity": ""
+        },
+        {
+          "path": "src/flask/app.py",
+          "line": 1402,
+          "code": "PLE0704",
+          "message": "Bare `raise` statement is not inside an exception handler",
+          "severity": ""
+        },
+        {
+          "path": "src/flask/app.py",
+          "line": 1967,
+          "code": "PLE0704",
+          "message": "Bare `raise` statement is not inside an exception handler",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 11.057903999926566,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 292.71318799987966,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}

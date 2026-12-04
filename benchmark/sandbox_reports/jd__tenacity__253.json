@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "head_sha": "78a462eb71e13698fd0b8643b6c4336291ee013a",
+  "base_sha": "0f1786df4842a0c280f57c648cd4e17b8d8ea0b3",
+  "results": {
+    "ruff": {
+      "tool": "ruff",
+      "status": "findings",
+      "summary": "13 issue(s) in 5 changed file(s)",
+      "items": [
+        {
+          "path": "tenacity/__init__.py",
+          "line": 219,
+          "code": "B008",
+          "message": "Do not perform function call `wait_none` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/__init__.py",
+          "line": 220,
+          "code": "B008",
+          "message": "Do not perform function call `retry_if_exception_type` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/__init__.py",
+          "line": 433,
+          "code": "B028",
+          "message": "No explicit `stacklevel` keyword argument found",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/tests/test_asyncio.py",
+          "line": 97,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/tests/test_asyncio.py",
+          "line": 102,
+          "code": "B905",
+          "message": "`zip()` without an explicit `strict=` parameter",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/tests/test_tenacity.py",
+          "line": 176,
+          "code": "B007",
+          "message": "Loop control variable `x` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/tests/test_tenacity.py",
+          "line": 291,
+          "code": "B017",
+          "message": "Do not assert blind exception: `Exception`",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/tests/test_tenacity.py",
+          "line": 307,
+          "code": "B007",
+          "message": "Loop control variable `i` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/tests/test_tenacity.py",
+          "line": 315,
+          "code": "B007",
+          "message": "Loop control variable `i` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/tests/test_tenacity.py",
+          "line": 324,
+          "code": "B007",
+          "message": "Loop control variable `i` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/tests/test_tenacity.py",
+          "line": 335,
+          "code": "B007",
+          "message": "Loop control variable `i` not used within loop body",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/tests/test_tenacity.py",
+          "line": 459,
+          "code": "B017",
+          "message": "Do not assert blind exception: `Exception`",
+          "severity": ""
+        },
+        {
+          "path": "tenacity/tests/test_tenacity.py",
+          "line": 466,
+          "code": "B017",
+          "message": "Do not assert blind exception: `Exception`",
+          "severity": ""
+        }
+      ],
+      "output_excerpt": "",
+      "duration_ms": 12.02678399999968,
+      "command": [
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "--select",
+        "F,B,E9,PLE"
+      ]
+    },
+    "bandit": {
+      "tool": "bandit",
+      "status": "clean",
+      "summary": "0 medium+ issue(s)",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 208.04465000014716,
+      "command": [
+        "bandit",
+        "-f",
+        "json",
+        "-q",
+        "-ll",
+        "--"
+      ]
+    },
+    "pytest": {
+      "tool": "pytest",
+      "status": "skipped",
+      "summary": "disabled by configuration",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "deps": {
+      "tool": "deps",
+      "status": "skipped",
+      "summary": "no dependency files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    },
+    "openapi": {
+      "tool": "openapi",
+      "status": "skipped",
+      "summary": "no OpenAPI files changed",
+      "items": [],
+      "output_excerpt": "",
+      "duration_ms": 0.0,
+      "command": []
+    }
+  }
+}
