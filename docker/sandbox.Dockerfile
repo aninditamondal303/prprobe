@@ -1,7 +1,7 @@
 # Image used to analyse UNTRUSTED pull-request code.
 # Built from the pinned PRobe action source (trusted), then run with --network none,
 # a read-only root filesystem, no capabilities and as an unprivileged user.
-FROM python:3.12-slim
+FROM python:3.13-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
